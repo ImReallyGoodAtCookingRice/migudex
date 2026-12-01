@@ -1,5 +1,6 @@
 const { before, after, test } = require("node:test");
 const assert = require("node:assert/strict");
+const http = require("node:http");
 const { startServer } = require("../server.cjs");
 
 let server, base;
@@ -112,6 +113,37 @@ test("bad context, malformed input and missing endpoints return JSON errors", as
     method: "POST", headers: { Origin: "https://example.org" }, body: "{}",
   });
   assert.equal(foreign.status, 403);
+});
+
+test("same-origin POSTs behind a TLS-terminating proxy use forwarded origin details", async () => {
+  const body = JSON.stringify({ format: "gen9ou", team: [] });
+  const response = await new Promise((resolve, reject) => {
+    const request = http.request({
+      hostname: "127.0.0.1",
+      port: server.address().port,
+      path: "/api/team",
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Content-Length": Buffer.byteLength(body),
+        Host: "migudex.onrender.com",
+        Origin: "https://migudex.onrender.com",
+        "X-Forwarded-Proto": "https",
+      },
+    }, (res) => {
+      let text = "";
+      res.setEncoding("utf8");
+      res.on("data", (chunk) => { text += chunk; });
+      res.on("end", () => resolve({
+        status: res.statusCode,
+        data: JSON.parse(text),
+      }));
+    });
+    request.on("error", reject);
+    request.end(body);
+  });
+  assert.equal(response.status, 400);
+  assert.equal(typeof response.data.error, "string");
 });
 
 test("historical regulations map source tiers to rules and preserve concrete Tera types", async () => {

@@ -14,7 +14,7 @@ npm test
 npm start
 ```
 
-Open **http://127.0.0.1:5502**. The server listens only on this computer. Stop it with Ctrl+C. Opening the HTML file directly or using a plain static Live Server does not provide the competitive API; use `npm start` for the complete app.
+Open **http://127.0.0.1:5502**. By default, the server listens only on this computer. The Render deployment binds to its configured public host and port. Stop a local server with Ctrl+C. Opening the HTML file directly or using a plain static Live Server does not provide the competitive API; use `npm start` for the complete app.
 
 Setup installs the pinned dependencies inside this project's `node_modules` using the checked-in lockfile. Re-running setup repairs that installation. `node scripts/setup.cjs --check` checks the inputs without installing.
 

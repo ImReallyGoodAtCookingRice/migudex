@@ -5,7 +5,8 @@ const http = require("node:http"),
 const hub = require("./scripts/competitive.cjs");
 const game = require("./scripts/game-profile.cjs");
 const root = __dirname,
-  port = Number(process.env.PORT || 5502);
+  port = Number(process.env.PORT || 5502),
+  host = process.env.HOST || "127.0.0.1";
 function json(res, status, data) {
   res.writeHead(status, {
     "Content-Type": "application/json; charset=utf-8",
@@ -49,7 +50,7 @@ const reactFiles = new Map([
 function serveReact(req, res, pathname) {
   const entry = reactFiles.get(pathname);
   if (!entry || req.method !== "GET") return false;
-  const runtime = process.env.MIGUDEX_RUNTIME || "C:/Stuff/Study Support/runtimes/migudex";
+  const runtime = process.env.MIGUDEX_RUNTIME || root;
   const manifest = require.resolve(entry[0] + "/package.json", { paths: [root, runtime] });
   const file = path.join(path.dirname(manifest), "umd", entry[1]);
   res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8", "X-Content-Type-Options": "nosniff" });
@@ -90,14 +91,23 @@ async function handleRequest(req, res) {
       }
       if (req.method === "POST") {
         const origin = req.headers.origin;
-        const localPort = req.socket.localPort;
-        if (
-          origin &&
-          !["http://localhost:" + localPort, "http://127.0.0.1:" + localPort].includes(
-            origin,
-          )
-        )
-          return json(res, 403, { error: "Local requests only." });
+        if (origin) {
+          let originUrl;
+          try {
+            originUrl = new URL(origin);
+          } catch {
+            return json(res, 403, { error: "Cross-origin requests are not allowed." });
+          }
+          const forwardedProtocol = req.headers["x-forwarded-proto"];
+          const protocol = String(
+            forwardedProtocol || (req.socket.encrypted ? "https" : "http"),
+          ).split(",")[0].trim().toLowerCase();
+          const requestOrigin = req.headers.host
+            ? `${protocol}://${req.headers.host}`
+            : "";
+          if (!["http", "https"].includes(protocol) || originUrl.origin !== requestOrigin)
+            return json(res, 403, { error: "Cross-origin requests are not allowed." });
+        }
         const data = await body(req);
         if (url.pathname === "/api/recommendations")
           return json(res, 200, require("./scripts/recommendations.cjs").recommend(data));
@@ -196,11 +206,15 @@ function watchChanges(server) {
     "Numbered backups check for changed files on startup, after edits settle, and before a normal stop.",
   );
 }
-async function startServer({ port: listenPort = port, watch = false } = {}) {
+async function startServer({
+  port: listenPort = port,
+  host: listenHost = host,
+  watch = false,
+} = {}) {
   const server = createServer();
   await new Promise((resolve, reject) => {
     server.once("error", reject);
-    server.listen(listenPort, "127.0.0.1", () => {
+    server.listen(listenPort, listenHost, () => {
       server.removeListener("error", reject);
       resolve();
     });

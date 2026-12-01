@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: migudex
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: main
+    buildCommand: npm ci --ignore-scripts --no-audit --no-fund
+    startCommand: node server.cjs
+    healthCheckPath: /api/meta
+    envVars:
+      - key: HOST
+        value: 0.0.0.0

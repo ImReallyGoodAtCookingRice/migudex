@@ -6,6 +6,7 @@ const path = require("node:path");
 const { createRequire } = require("node:module");
 const { gzip } = require("node:zlib");
 const { promisify } = require("node:util");
+const main = path.resolve(__dirname, "..");
 const compress = promisify(gzip);
 const version = "0.11.11";
 const prefix = `/battle-engine/${version}/`;
@@ -16,7 +17,7 @@ async function locate() {
   let resolve = require.resolve;
   try { resolve("pokemon-showdown/package.json"); }
   catch {
-    resolve = createRequire(path.join(process.env.MIGUDEX_RUNTIME || "C:/Stuff/Study Support/runtimes/migudex", "package.json")).resolve;
+    resolve = createRequire(path.join(process.env.MIGUDEX_RUNTIME || main, "package.json")).resolve;
   }
   const pkg = resolve("pokemon-showdown/package.json");
   const metadata = JSON.parse(await fs.readFile(pkg, "utf8"));
