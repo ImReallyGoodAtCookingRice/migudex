@@ -1,0 +1,34 @@
+/* Prasant Baral | Two-position doubles field study */
+.field-study {margin:clamp(18px,4vw,48px) auto; padding:clamp(18px,3.2vw,42px); max-width:1440px; border:1px solid var(--line); border-radius:22px; background:var(--panel); color:var(--text)}
+.field-study h2 {font:500 clamp(1.8rem,3.7vw,3.3rem)/1 "Space Grotesk",sans-serif; margin:.45em 0 .22em; letter-spacing:-.055em}
+.field-study-head p {max-width:65ch; margin:0 0 1.5rem; line-height:1.6; color:var(--muted)}
+.field-study-layout {display:grid; grid-template-columns:minmax(0,1.6fr) minmax(14rem,1fr); gap:clamp(12px,2vw,24px)}
+.field-pitch {isolation:isolate; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-around; min-height:210px; border-radius:16px; background:radial-gradient(ellipse at 18% 65%,rgba(var(--fx-glow),.22),transparent 58%),linear-gradient(145deg,#0b1116 40%,rgba(var(--fx-pink),.15))}
+.field-pitch::before {content:""; z-index:-1; position:absolute; inset:-25%; transform:perspective(280px) rotateX(44deg); background:repeating-linear-gradient(0deg,transparent 0 30px,#ffffff0c 31px 32px),repeating-linear-gradient(90deg,transparent 0 34px,#ffffff0c 35px 36px)}
+.field-fighter {position:relative; display:grid; justify-items:center; color:white; padding:8px; min-width:0}
+.field-fighter::before {content:""; position:absolute; top:59%; left:8%; right:8%; height:12%; border:1px solid #ffffff38; border-radius:50%; z-index:-1; background:#ffffff0b}
+.field-fighter img {max-width:100%; object-fit:contain; filter:drop-shadow(0 8px 10px #0009)}
+.field-study small {display:block; line-height:1.5; font-size:.79rem}
+.field-fighter small {color:#d6dbde; font-variant-numeric:tabular-nums}
+.field-readout {align-self:center}
+.field-readout small,.field-readout p {color:var(--muted)}
+.field-readout ol {counter-reset:turn; padding:0; margin:8px 0; list-style:none}
+.field-readout li {counter-increment:turn; display:flex; gap:.8em; align-items:center; padding:.55em .7em; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums}
+.field-readout li::before {content:counter(turn); color:var(--muted)}
+.field-readout li:first-child {color:var(--accent); border-left:3px solid currentColor}
+.field-readout b {margin-left:auto}
+.field-readout p {font-weight:700; font-size:.85rem; margin:.65em 0}
+.field-haze {pointer-events:none; position:absolute; inset:-15%; opacity:0; background:radial-gradient(ellipse,#e6eaf4ce,transparent 68%)}
+.field-wind {position:absolute; inset:45% 48% 15% 3%; pointer-events:none; opacity:0}
+.field-wind[data-active="true"] {opacity:1}
+.field-wind i {position:absolute; width:100%; height:40%; border-top:3px solid #9fffea; border-radius:50%; transform:rotate(-14deg); filter:drop-shadow(0 0 3px #2fbbba); opacity:.7}
+.field-wind i:nth-child(2) {width:65%; top:12%; left:8%}
+.field-wind i:nth-child(3) {width:83%; top:24%; left:23%}
+.field-actions,.field-guides {display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:18px}
+.field-actions button {min-height:44px; padding:8px 16px; color:var(--text); border:1px solid var(--line); border-radius:8px; background:var(--bg); cursor:pointer;font:inherit;font-weight:600}
+.field-actions button[aria-pressed="true"],.field-actions button:hover:enabled {color:var(--accent);border-color:currentColor}
+.field-actions button:disabled {opacity:.52;cursor:default}
+.field-guides {border-top:1px solid var(--line); padding-top:12px; gap:0 16px}
+.field-guides a {display:inline-flex;min-height:44px;align-items:center;color:var(--accent);font-size:.84rem;text-decoration:underline;text-underline-offset:.24em}
+.field-sr {position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+@media(max-width:720px) {.field-study-layout{grid-template-columns:minmax(0,1fr)} .field-pitch{min-height:174px}.field-fighter img{height:104px}.field-actions button{flex:auto}}

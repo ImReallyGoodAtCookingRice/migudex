@@ -1,0 +1,90 @@
+/* Prasant Baral | Battle team and tactical readout */
+.battle-page [data-type="normal"] { --type-color: #c7c6b7; }
+.battle-page [data-type="fire"] { --type-color: #ff9d6d; }
+.battle-page [data-type="water"] { --type-color: #79bafa; }
+.battle-page [data-type="electric"] { --type-color: #f1df65; }
+.battle-page [data-type="grass"] { --type-color: #9bdd8d; }
+.battle-page [data-type="ice"] { --type-color: #a4eeef; }
+.battle-page [data-type="fighting"] { --type-color: #ee9b88; }
+.battle-page [data-type="poison"] { --type-color: #d3a3e5; }
+.battle-page [data-type="ground"] { --type-color: #d9b97a; }
+.battle-page [data-type="flying"] { --type-color: #b5b7f5; }
+.battle-page [data-type="psychic"] { --type-color: #f4a3c5; }
+.battle-page [data-type="bug"] { --type-color: #c2d879; }
+.battle-page [data-type="rock"] { --type-color: #d7c498; }
+.battle-page [data-type="ghost"] { --type-color: #bba3ea; }
+.battle-page [data-type="dragon"] { --type-color: #a5b5ff; }
+.battle-page [data-type="dark"] { --type-color: #b5a8bd; }
+.battle-page [data-type="steel"] { --type-color: #a5c5ce; }
+.battle-page [data-type="fairy"] { --type-color: #f1b5df; }
+.coverage-table th[data-type] { color: var(--type-color); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.experience-still) .battle-page:not(.motion-off) .tag[data-type] { animation: type-appear .22s ease-out; }
+}
+@keyframes type-appear { from { opacity: .5; transform: translateY(2px); } }
+.battle-page .team-panel { margin: 20px 0 32px; scroll-margin-top: 82px; }
+.battle-page .section-head .button-row { justify-content: end; }
+.battle-page .team-panel .section-head { align-items: center; }
+.battle-page .team-panel .section-head h2 { margin-block: 5px 0; }
+.battle-page .team-panel .eyebrow { font-size: .68rem; letter-spacing: .12em; }
+.battle-page #bench-count { color: var(--ink); font: 600 .85rem/1.5 "DM Sans", sans-serif; font-variant-numeric: tabular-nums; }
+.battle-page .team-slots { margin: 10px 0 16px; padding: 0; }
+.battle-page .team-slot { min-width: 0; position: relative; min-height: 115px; }
+.battle-page .team-slot.empty { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; background: var(--bg); color: var(--muted); font: 500 .75rem "DM Sans",sans-serif; padding: 12px 4px; }
+.battle-page .team-slot.empty:hover, .battle-page .team-slot:focus-within { color: var(--accent); border-color: var(--accent); }
+.slot-plus { color: var(--accent); font: 300 1.6rem/1.1 "Space Grotesk",sans-serif; }
+.slot-number { position: absolute; top: 8px; left: 10px; color: var(--muted); font: 500 .64rem/1.2 "DM Sans",sans-serif; font-variant-numeric: tabular-nums; }
+.battle-page .team-slot.filled { padding: 0; }
+.battle-page .team-slot button.slot-edit { position: static; width: 100%; height: 100%; min-height: 115px; padding: 12px 4px 9px; display: flex; flex-direction: column; align-items: center; justify-content: end; border-radius: inherit; background: none; color: var(--ink); }
+.battle-page .team-slot button.slot-edit:hover strong { text-decoration: underline; text-underline-offset: 3px; color: var(--accent); }
+.battle-page .team-slot button.slot-remove { width: 26px; height: 26px; z-index: 1; }
+.battle-page .team-slot img { height: 62px; width: 72px; margin: 0; }
+.battle-page .team-slot small, .battle-page .team-slot strong { max-width: 100%; overflow-wrap: anywhere; }
+.battle-page .team-slot small { font-size: .68rem; }
+.battle-page .team-slot strong { font-size: .8rem; }
+.battle-page .empty-analysis, .battle-page .analysis-status, #storage-status { color: var(--muted); margin: 12px 0 0; font-size: .85rem; line-height: 1.6; }
+.battle-page #team-result { scroll-margin-top: 90px; font-size: .9rem; }
+.battle-page #team-result:empty { display: none; }
+.battle-page .analysis-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 18px; margin: 18px 0 12px; }
+.analysis-head h3 { margin: 0; font: 500 1.3rem "Space Grotesk",sans-serif; letter-spacing: -.03em; }
+.analysis-head span, .analysis-detail summary span { font: 500 .78rem "DM Sans",sans-serif; color: var(--muted); }
+.strategy-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin-bottom: 16px; }
+.strategy-notes article { border-inline-start: 2px solid var(--battle-signal); padding: 5px 12px; }
+.strategy-notes h4, .role-list h4 { margin: 0; font: 600 .92rem "DM Sans",sans-serif; color: var(--ink); }
+.strategy-notes p, .role-list p, .analysis-detail>p { margin: 5px 0 0; font: 400 .83rem/1.55 "DM Sans",sans-serif; color: var(--muted); }
+.analysis-detail { border-top: 1px solid var(--line); }
+.analysis-detail summary { padding: 13px 3px; cursor: pointer; color: var(--ink); font-weight: 600; font-size: .9rem; }
+.analysis-detail summary::marker { color: var(--accent); }
+.analysis-detail summary span { float: right; }
+.coverage-table { width: 100%; border-collapse: collapse; font: 500 .78rem/1.5 "DM Sans",sans-serif; font-variant-numeric: tabular-nums; }
+.coverage-table caption { text-align: left; color: var(--muted); padding: 6px 0 9px; font-size: .8rem; }
+.coverage-table th, .coverage-table td { padding: 4px 3px; border-bottom: 1px solid var(--line); text-align: center; }
+.coverage-table th:first-child { text-align: left; }
+.coverage-table th { color: var(--ink); }
+.coverage-table td.zero { color: var(--muted); }
+.coverage-table .weak { color: var(--battle-signal); background: color-mix(in srgb,var(--battle-signal) 7%,transparent); }
+.coverage-table :is(.resist,.immune,.attackers) { color: var(--accent); background: var(--accent-soft); }
+.role-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px),1fr)); gap: 12px; margin-bottom: 12px; }
+.role-list article { padding: 12px; border-radius: 8px; background: var(--bg); }
+.role-list strong { color: var(--accent); }
+.file-field { display: block; color: var(--muted); padding: 12px 0; font-size: .9rem; }
+.file-field input { margin: 5px 0; display: block; max-width: 100%; color: var(--ink); }
+.battle-page #workbench { scroll-margin-top: 85px; }
+.battle-page .slot-edit:focus-visible, .battle-page .team-slot:focus-visible, .battle-page summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (max-width: 780px) {
+  .battle-page .team-slots { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .battle-page .team-panel .section-head { align-items: start; flex-direction: column; gap: 12px; }
+  .battle-page .section-head .button-row { justify-content: start; }
+}
+@media (max-width: 490px) {
+  .battle-page .team-panel { padding: 16px 12px 12px; }
+  .battle-page .button-row { gap: 6px; }
+  .battle-page .team-panel .button-row button { font-size: .75rem; padding-inline: 10px; }
+  .battle-page .team-slot.empty, .battle-page .team-slot { min-height: 86px; }
+  .battle-page .team-slot.empty { font-size: .68rem; }
+  .battle-page .team-slot img { width: 56px; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .battle-page .team-slot:hover { transform: none; }
+}
+:is(.experience-still .battle-page,.battle-page.motion-off) .team-slot:hover { transform: none; }

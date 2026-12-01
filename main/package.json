@@ -1,0 +1,26 @@
+{
+  "name": "migudex",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Prasant Baral's Pokedex and competitive workbench",
+  "scripts": {
+    "setup": "node scripts/setup.cjs",
+    "start": "node server.cjs --watch",
+    "dev": "node server.cjs --watch",
+    "test": "node --test tests/*.test.cjs",
+    "refresh-data": "node scripts/refresh-data.cjs",
+    "backup": "node scripts/backup.cjs",
+    "test:browser": "node --test --test-timeout=60000 tests/browser/*.test.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "pokemon-showdown": "0.11.11",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  }
+}

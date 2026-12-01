@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Prasant Baral | MIGUDEX -->
+<html lang="en">
+<head>
+    <style>@view-transition { navigation: auto }</style>
+    <script src="navigation.js"></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1113"><meta name="description" content="MIGUDEX — explore every Pokémon, find competitive builds and create your team.">
+  <title>MIGUDEX — Pokémon & competitive hub</title>
+  <link rel="icon" href="favicon.svg"><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="home-cinematic.css">
+  <link rel="stylesheet" href="experience.css">
+  <script defer src="experience.js"></script>
+  <script defer src="data/pokeapi.js"></script>
+  <script defer src="domain/generations.js"></script>
+  <script defer src="home.js"></script>
+</head>
+<body class="home-cinematic">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="hub-header">
+    <a class="hub-brand" href="index.html"><img src="assets/miku/miku-logo.svg" alt="">MIGUDEX<span>✦</span></a>
+    <nav aria-label="Main navigation"><a class="active" href="index.html" aria-current="page">Home</a><a href="pokedex.html">Pokédex</a><a href="competitive.html">Competitive</a></nav>
+    <button class="theme-button" aria-label="Toggle Miku colors">✦ Miku colors</button>
+  </header>
+  <main id="main" class="home">
+    <section class="home-hero">
+      <div class="home-hero-copy" data-reveal>
+        <div class="eyebrow home-kicker"><span class="live-dot"></span> POKÉDEX + COMPETITIVE HUB</div>
+        <h1>Your dex.<br><em>Your team.</em><span class="home-title-star" aria-hidden="true">✳</span></h1>
+        <p class="intro">Scout 1,025 Pokémon, plan for your next gym, or bring a team into the local battle arena.</p>
+        <div class="hero-links"><a class="primary" href="competitive.html?gen=9&amp;game=sv&amp;species=dragonite&amp;mode=games">Plan a playthrough <span aria-hidden="true">↗</span></a><a class="secondary" href="competitive.html?gen=9&amp;species=dragonite">Build for competition <span aria-hidden="true">↗</span></a></div>
+        <div class="home-shortcuts"><a href="pokedex.html">Explore the Pokédex ↗</a><a href="battle.html">Battle on this device ↗</a></div>
+      </div>
+      <div class="home-art" data-depth aria-label="Victini, Prasant’s favorite Pokémon">
+        <div class="home-stage-grid" aria-hidden="true"></div>
+        <div class="home-stage-word" aria-hidden="true"><span class="home-word-victini">VICTINI</span><span class="home-word-miku">MIKU</span></div>
+        <div class="home-stage-disc" aria-hidden="true"></div><div class="home-stage-orbit" aria-hidden="true"></div><div class="home-stage-orbit second" aria-hidden="true"></div>
+        <div class="home-stage-cross cross-a" aria-hidden="true">✧</div><div class="home-stage-cross cross-b" aria-hidden="true">✦</div>
+        <img class="home-victini" src="assets/art/494.webp" alt="Victini" fetchpriority="high">
+        <div class="home-miku-portrait"><img src="assets/miku/stage-classic.webp" alt="Hatsune Miku"></div>
+        <div class="home-stage-caption"><span class="home-feature-star" aria-hidden="true">★</span><div><span class="eyebrow">THE BEST EVER</span><strong class="home-victini-name">Victini</strong><strong class="home-miku-name">Miku!</strong></div><span class="home-stage-number">0494</span></div>
+        <a class="home-stage-link" href="pokedex.html" aria-label="Open the Pokédex"><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="home-numbers" aria-label="MIGUDEX collection size" data-reveal>
+      <div><strong>1,025</strong><span>Pokémon species</span></div><i aria-hidden="true">✦</i>
+      <div><strong id="home-generations">09</strong><span>Generations to explore</span></div><i aria-hidden="true">✦</i>
+      <div><strong id="set-count" role="status" data-state="loading">Loading…</strong><span>Available source builds</span><button id="retry-build-count" class="count-retry" type="button" hidden>Retry count</button></div>
+      <a href="competitive.html#guide">Sourced.<br>Rules checked.<span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="home-explore" id="explore">
+      <div class="section-head" data-reveal><div><span class="eyebrow">EXPLORE MIGUDEX</span><h2>Pick your playground<span>.</span></h2></div><span class="home-section-spark" aria-hidden="true">✳</span></div>
+      <div class="destinations">
+        <a class="destination dex" href="pokedex.html" data-reveal data-depth>
+          <div class="home-destination-copy"><span class="eyebrow">THE COLLECTION</span><h2>Meet the<br>whole dex.</h2><p>Browse species, discover shiny forms, save favorites and explore evolutions.</p><span class="home-card-action">Explore Pokédex <b aria-hidden="true">↗</b></span></div>
+          <div class="home-dex-art" aria-hidden="true"><div class="home-card-ring"></div><span>✧</span><img class="home-mew" src="assets/art/151.webp" alt="" loading="lazy"><img class="home-jirachi" src="assets/art/385.webp" alt="" loading="lazy"><img class="home-celebi" src="assets/art/251.webp" alt="" loading="lazy"></div>
+        </a>
+        <a class="destination battle" href="competitive.html" data-reveal data-depth>
+          <div class="home-destination-copy"><span class="eyebrow">THE BATTLE LAB</span><h2>Make every<br>move count.</h2><p>Build your six, compare type matchups and check your team against its format’s rules.</p><span class="home-card-action">Build your team <b aria-hidden="true">↗</b></span></div>
+          <div class="home-battle-art" aria-hidden="true"><div class="home-battle-lines"></div><span class="home-battle-symbol">↗</span><img src="assets/art/984.webp" alt="" loading="lazy"><div class="home-build-mini"><span>GREAT TUSK</span><b>OU</b><div><i>252 Atk</i><i>252 Spe</i><i>4 Def</i></div></div></div>
+        </a>
+      </div>
+    </section>
+    <section class="quick-section">
+      <div class="section-head" data-reveal><div><span class="eyebrow">FROM KANTO TO PALDEA</span><h2>Choose your era<span>.</span></h2></div><a href="competitive.html">All generations <span aria-hidden="true">↗</span></a></div>
+      <div class="era-cards">
+        <a class="home-era-kanto" href="competitive.html?gen=1&species=tauros&mode=games" data-reveal data-depth><div class="home-era-top"><span>RBY / GEN 01</span><b aria-hidden="true">↗</b></div><div class="home-era-art"><span aria-hidden="true">KANTO</span><img src="assets/art/128.webp" alt="Tauros" loading="lazy"></div><div class="home-era-copy"><h3>Tauros</h3><p>Red, Blue &amp; Yellow</p><span class="home-era-types">Normal</span></div></a>
+        <a class="home-era-galar" href="competitive.html?gen=8&species=victini" data-reveal data-depth><div class="home-era-top"><span>SS / GEN 08</span><b aria-hidden="true">↗</b></div><div class="home-era-art"><span aria-hidden="true">GALAR</span><img src="assets/art/494.webp" alt="Victini" loading="lazy"></div><div class="home-era-copy"><h3>Victini <span aria-hidden="true">★</span></h3><p>Sword &amp; Shield</p><span class="home-era-types">Psychic · Fire</span></div></a>
+        <a class="home-era-paldea" href="competitive.html?gen=9&species=greattusk" data-reveal data-depth><div class="home-era-top"><span>SV / GEN 09</span><b aria-hidden="true">↗</b></div><div class="home-era-art"><span aria-hidden="true">PALDEA</span><img src="assets/art/984.webp" alt="Great Tusk" loading="lazy"></div><div class="home-era-copy"><h3>Great Tusk</h3><p>Scarlet &amp; Violet</p><span class="home-era-types">Ground · Fighting</span></div></a>
+      </div>
+    </section>
+    <section class="source-strip" data-reveal><span class="source-mark" aria-hidden="true">✳</span><div><span class="eyebrow">BUILT ON REAL GAME DATA</span><h3>A little detail. A better team.</h3><p>Smogon builds, generation-specific rules and clear validation results.</p></div><a href="competitive.html#guide">Inside the battle lab <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer class="hub-footer"><div><img src="assets/miku/profile.webp" alt="Miku profile">Built by <b>imreallygoodatcookingrice</b></div><nav><a href="https://github.com/ImReallyGoodAtCookingRice">GitHub ↗</a><a href="https://www.twitch.tv/imreallygoodatcookingrice">Twitch ↗</a><a href="https://x.com/RPokemaste">X ↗</a></nav><small>Unofficial Pokémon / Miku fan project · Prasant Baral</small></footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "retrieved": "2026-11-05T16:59:18.279Z",
+  "revision": "f6e693c38049e210f0101284c1fe529039685174",
+  "provider": "Smogon sets via pkmn/smogon",
+  "copyright": "Set data © Smogon and its contributors. Unofficial fan project.",
+  "sources": [
+    "https://raw.githubusercontent.com/pkmn/smogon/f6e693c38049e210f0101284c1fe529039685174/data/sets/gen1.json",
+    "https://raw.githubusercontent.com/pkmn/smogon/f6e693c38049e210f0101284c1fe529039685174/data/sets/gen2.json",
+    "https://raw.githubusercontent.com/pkmn/smogon/f6e693c38049e210f0101284c1fe529039685174/data/sets/gen3.json",
+    "https://raw.githubusercontent.com/pkmn/smogon/f6e693c38049e210f0101284c1fe529039685174/data/sets/gen4.json",
+    "https://raw.githubusercontent.com/pkmn/smogon/f6e693c38049e210f0101284c1fe529039685174/data/sets/gen5.json",
+    "https://raw.githubusercontent.com/pkmn/smogon/f6e693c38049e210f0101284c1fe529039685174/data/sets/gen6.json",
+    "https://raw.githubusercontent.com/pkmn/smogon/f6e693c38049e210f0101284c1fe529039685174/data/sets/gen7.json",
+    "https://raw.githubusercontent.com/pkmn/smogon/f6e693c38049e210f0101284c1fe529039685174/data/sets/gen8.json",
+    "https://raw.githubusercontent.com/pkmn/smogon/f6e693c38049e210f0101284c1fe529039685174/data/sets/gen9.json"
+  ]
+}

@@ -1,0 +1,50 @@
+/* Prasant Baral | Local battle room */
+.battle-room{background:var(--fx-ground);min-height:100svh}
+.room{width:min(1100px,calc(100% - 36px));margin:30px auto 7rem}
+.room [hidden]{display:none!important}
+.room button,.room select,.room input,.room summary{min-height:44px}
+.room :is(h1,h2,h3){line-height:1.08;letter-spacing:-.045em;font-family:"Space Grotesk",system-ui,sans-serif}
+.room :is(h1,h2,p){margin:0}
+.room-intro,.room-config,.room-field,.room-console,.room-log{border:1px solid var(--fx-edge);border-radius:22px;background:var(--fx-panel)}
+.room-intro{display:grid;grid-template-columns:minmax(135px,31%) 1fr;align-items:center;gap:clamp(16px,4vw,60px);overflow:hidden;padding:clamp(16px,4vw,45px);background:radial-gradient(ellipse at 20% 78%,rgba(var(--fx-pink),.16),transparent 53%),var(--fx-panel)}
+.room h1{font-size:clamp(2.4rem,6.5vw,5rem);max-width:16ch}
+.room-intro p{margin-top:1rem;max-width:51ch;color:var(--fx-muted);font-size:1.06rem}
+.room-portrait{position:relative;isolation:isolate;text-align:center}
+.room-portrait:before{content:"";position:absolute;z-index:-1;inset:13% 7%;border:1px solid var(--fx-coral);transform:rotate(-14deg);border-radius:50%;box-shadow:0 0 0 12px rgb(var(--fx-pink)/.04)}
+.room-portrait img{width:100%;height:auto;max-width:245px;filter:drop-shadow(0 13px 17px #0007)}
+.room-config,.room-console,.room-log{padding:clamp(16px,3vw,30px);margin-top:14px}
+.room-grid,.room-field{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.room-grid+.room-grid{margin-top:18px}
+.room-grid label,.room-console label{display:grid;align-content:start;gap:7px;min-width:0;font-weight:700}
+.room select,.room input[type=file]{appearance:auto;width:100%;padding:9px;color:var(--fx-ink);border-radius:9px;border:1px solid var(--line);background:var(--fx-ground)}
+.room select:focus-visible,.room input:focus-visible,.room summary:focus-visible,.room button:focus-visible{outline:3px solid var(--fx-citron);outline-offset:3px}
+.room-team{min-width:0;padding:14px;border-radius:13px;background:var(--fx-ground)}
+.room-team p,.room-conditions,.room-format,.room small{color:var(--fx-muted)}
+.room-team p{margin-top:8px}
+.room-buttons,.room-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.room-buttons{justify-content:flex-start;margin-top:15px}
+#setup-status,#battle-status{margin-top:14px;white-space:pre-line}
+.room-head{margin:24px 0}
+.room-format{font-weight:700;font-variant-numeric:tabular-nums}
+.room-field{padding:clamp(12px,2vw,22px);position:relative;background:radial-gradient(ellipse at 15% 80%,rgb(var(--fx-glow)/.09),transparent 52%),radial-gradient(ellipse at 88% 20%,rgb(var(--fx-pink)/.09),transparent 54%),var(--fx-panel)}
+.room-side{min-width:0;padding:clamp(9px,2vw,20px);border-radius:16px;border:1px solid var(--fx-edge)}
+.room-side h2{color:var(--fx-citron);font-size:1.02rem}
+.room-side:last-child h2{color:var(--fx-coral)}
+.room-member{display:grid;grid-template-columns:clamp(42px,9vw,92px) minmax(0,1fr);align-items:center;margin-top:10px;gap:8px}
+.room-member img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.room-member strong{overflow-wrap:anywhere}
+.room-member small{display:block;font-variant-numeric:tabular-nums}
+.room-health{height:8px;border-radius:4px;overflow:hidden;background:#ffffff19;margin:4px 0}
+.room-health i{display:block;height:100%;background:var(--fx-citron);transform-origin:left}
+.room-side:last-child .room-health i{background:var(--fx-coral)}
+.room-conditions{padding:8px 3px}
+.room-console h2{font-size:clamp(1.3rem,3vw,2rem);margin-bottom:12px}
+.room-console label,.room-console #choices>p{margin-bottom:12px}
+.room-log{padding-block:12px}
+.room-log summary{display:flex;align-items:center;cursor:pointer;font-weight:700}
+.room-log summary:before{content:"▸";color:var(--fx-citron);margin-right:.6rem}
+.room-log[open] summary:before{content:"▾"}
+.room-log ol{max-height:22rem;overflow-y:auto;color:var(--fx-muted);padding-left:2rem}
+.room-log li{padding:3px 0}
+@media(max-width:600px){.room{width:calc(100% - 22px);margin-top:14px}.room-intro{grid-template-columns:80px 1fr;gap:12px}.room h1{font-size:2.4rem}.room-intro p{font-size:.94rem}.room-grid{grid-template-columns:1fr;gap:10px}.room-field{gap:6px;padding:6px}.room-side{padding:8px}.room-member{grid-template-columns:1fr;gap:0}.room-member img{max-width:62px}.room-head h1{font-size:2rem}.battle-room .hub-header{flex-wrap:wrap;height:auto;gap:6px}.battle-room .hub-header nav a,.battle-room .experience-motion,.battle-room .theme-button{min-height:44px;align-content:center}.room-buttons button{flex:1}}
+

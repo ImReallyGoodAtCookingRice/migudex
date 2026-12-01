@@ -1,0 +1,186 @@
+[
+  {
+    "id": "story",
+    "species": "Dragonite",
+    "role": "Campaign attacker with recovery",
+    "mode": "games",
+    "version": "scarlet-violet",
+    "format": "gen9ou",
+    "scope": "Generation mechanics cross-check for a story adaptation",
+    "source": "https://raw.githubusercontent.com/PokeAPI/api-data/master/data/api/v2/pokemon/149/index.json",
+    "rationale": [
+      "A newly evolved Dragonite already has strong physical Attack and can recall Fire Punch, Extreme Speed and Roost. Dragon Claw adds reliable same-type damage through one TM.",
+      "Use Dragon Claw for neutral hits, Fire Punch into vulnerable Steel-types, Extreme Speed to finish and Roost to save healing items. Inner Focus is its regular ability. Use your existing nature and EVs during the story."
+    ],
+    "caveats": [
+      "The EVs, nature and berry are optional goals. Use Dragon Tera if already available. Dragon Claw requires a TM. If you lack it, recall Wing Attack for Flying damage and save the Dragon Tera for later."
+    ],
+    "set": {
+      "species": "Dragonite",
+      "level": 55,
+      "moves": [
+        "Dragon Claw",
+        "Fire Punch",
+        "Extreme Speed",
+        "Roost"
+      ],
+      "item": "Sitrus Berry",
+      "ability": "Inner Focus",
+      "nature": "Adamant",
+      "teraType": "Dragon",
+      "evs": {
+        "atk": 252,
+        "spe": 252,
+        "hp": 4
+      }
+    }
+  },
+  {
+    "id": "setup",
+    "species": "Dragonite",
+    "role": "Late-game setup and priority cleaner",
+    "mode": "showdown",
+    "version": "scarlet-violet",
+    "format": "gen9bssregi",
+    "scope": "Battle Stadium Singles Regulation I, also an upgrade path in the story",
+    "source": "https://www.smogon.com/dex/sv/pokemon/dragonite/battle-stadium-singles/",
+    "rationale": [
+      "If the opponent gives Dragonite a safe turn at full HP, Multiscale helps absorb the first hit while Dragon Dance boosts Attack and Speed.",
+      "Earthquake covers grounded Steel- and Rock-types. Silk Scarf and Tera Normal strengthen Extreme Speed against faster targets. Preserve full HP and bring an answer to Ghost-types immune to Ground."
+    ],
+    "caveats": [
+      "Multiscale is the hidden ability. Confirm it and Normal Tera before prioritizing this set. In the story Dragonite learns Dragon Dance at level 62 or via TM earlier. Earthquake is a TM. Level 50 is the competitive battle level."
+    ],
+    "set": {
+      "species": "Dragonite",
+      "level": 50,
+      "moves": [
+        "Dragon Dance",
+        "Extreme Speed",
+        "Earthquake",
+        "Roost"
+      ],
+      "item": "Silk Scarf",
+      "ability": "Multiscale",
+      "nature": "Adamant",
+      "teraType": "Normal",
+      "evs": {
+        "hp": 252,
+        "atk": 252,
+        "spe": 4
+      }
+    }
+  },
+  {
+    "id": "doubles-support",
+    "species": "Dragonite",
+    "role": "Doubles speed control and anti-setup",
+    "mode": "showdown",
+    "version": "scarlet-violet",
+    "format": "gen9vgc2025regi",
+    "scope": "Published Scarlet/Violet archetype, separately checked in historical VGC Regulation I",
+    "source": "https://www.smogon.com/dex/sv/pokemon/dragonite/vgc/",
+    "rationale": [
+      "A slower partner can gain more from moving first than from a second Dragonite attack. Tailwind changes turn order on your side, and Haze can erase a boosted Dondozo's stat stages.",
+      "At level 50 with a 31 Speed IV, this spread reaches 107 Speed, or 214 in Tailwind, ahead of an unboosted maximum-Speed Dragapult at 213. Haze also erases allied boosts, including Dragonite's Scale Shot boost. Tailwind persists."
+    ],
+    "caveats": [
+      "Confirm access to the DLC-era Scale Shot and Haze TMs. Loaded Dice improves Scale Shot's hit count. Fairy-types are immune to its only attack, so pair it with a teammate that pressures them."
+    ],
+    "set": {
+      "species": "Dragonite",
+      "level": 50,
+      "moves": [
+        "Protect",
+        "Scale Shot",
+        "Tailwind",
+        "Haze"
+      ],
+      "item": "Loaded Dice",
+      "ability": "Multiscale",
+      "nature": "Adamant",
+      "teraType": "Fairy",
+      "evs": {
+        "hp": 196,
+        "atk": 252,
+        "def": 4,
+        "spd": 4,
+        "spe": 52
+      }
+    }
+  },
+  {
+    "id": "singles-control",
+    "species": "Dragonite",
+    "role": "Defensive trapper and stallbreaker",
+    "mode": "showdown",
+    "version": "scarlet-violet",
+    "format": "gen9bssregi",
+    "scope": "Published BSS strategy, separately checked in historical Regulation I",
+    "source": "https://www.smogon.com/forums/threads/dragonite.3735571/",
+    "rationale": [
+      "An opponent repeatedly using recovery or setup offers a chance to trap it with Fire Spin and lock it into that move with Encore.",
+      "Roost and Leftovers let Dragonite stay in while residual damage accumulates. Earthquake gives it a direct attack. Fire Spin can miss and Ghost-types can escape the trap."
+    ],
+    "caveats": [
+      "Confirm the Fire Spin, Encore and Earthquake TMs. Roost is in Dragonite's reminder pool. Use this when the opponent gives you a slow target to trap."
+    ],
+    "set": {
+      "species": "Dragonite",
+      "level": 50,
+      "moves": [
+        "Fire Spin",
+        "Encore",
+        "Roost",
+        "Earthquake"
+      ],
+      "item": "Leftovers",
+      "ability": "Multiscale",
+      "nature": "Impish",
+      "teraType": "Fairy",
+      "evs": {
+        "hp": 252,
+        "def": 252,
+        "spe": 4
+      }
+    }
+  },
+  {
+    "id": "tournament-offense",
+    "species": "Dragonite",
+    "role": "Immediate doubles wallbreaker",
+    "mode": "showdown",
+    "version": "scarlet-violet",
+    "format": "gen9vgc2023regc",
+    "scope": "2023 European International Championships, VGC Regulation C",
+    "source": "https://victoryroad.pro/2023/06/16/alexander-dandrea-euic-report/",
+    "rationale": [
+      "Alexander D'Andrea's 2023 European International Championships Top 4 team used this exact set when it needed immediate pressure. In his reported level-50 matchup, Tera Normal Choice Band Extreme Speed dealt 103–121.3% to 4 HP / 0 Def Chi-Yu.",
+      "Use Ice Spinner to remove Psychic Terrain and open priority attacks against grounded targets. Beside a grounded ally, choose Earthquake only if the ally can safely absorb or avoid it. Choice Band locks the move until Dragonite switches."
+    ],
+    "caveats": [
+      "Confirm the Choice Band, hidden ability, Normal Tera and both Ice Spinner and Earthquake TMs. Outrage chooses a random opposing target in doubles."
+    ],
+    "set": {
+      "species": "Dragonite",
+      "level": 50,
+      "moves": [
+        "Outrage",
+        "Ice Spinner",
+        "Extreme Speed",
+        "Earthquake"
+      ],
+      "item": "Choice Band",
+      "ability": "Multiscale",
+      "nature": "Adamant",
+      "teraType": "Normal",
+      "evs": {
+        "hp": 44,
+        "atk": 204,
+        "def": 4,
+        "spd": 4,
+        "spe": 252
+      }
+    }
+  }
+]

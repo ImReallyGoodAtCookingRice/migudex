@@ -1,0 +1,575 @@
+/* Prasant Baral | Stable hover effects and Miku artwork */
+.hero-hitbox {
+  width: 83%;
+  height: 370px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  outline-offset: 10px;
+}
+.hero-hitbox #hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 25px 25px #0006);
+  transition: filter 0.3s;
+  pointer-events: none;
+}
+.hero-hitbox #hero-image.pixel {
+  width: 65%;
+  height: 65%;
+  image-rendering: pixelated;
+}
+.hero-art > .orbit,
+.hero-art > .art-word,
+.hero-art > .spark,
+.hero-art > .hero-shards,
+.hero-art > .art-coordinate {
+  pointer-events: none;
+}
+.hero-hitbox:focus-visible {
+  outline: 1px dashed var(--lime);
+  border-radius: 40%;
+}
+.miku-mode .hero-hitbox {
+  width: 330px;
+  height: 365px;
+}
+.miku-mode .hero-hitbox #hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.feature-label {
+  z-index: 5;
+  isolation: isolate;
+  overflow: visible;
+  transition:
+    box-shadow 0.25s,
+    border-color 0.25s;
+}
+.feature-label:hover {
+  box-shadow:
+    0 0 28px color-mix(in srgb, var(--lime) 25%, transparent),
+    inset 0 0 18px #ffffff08;
+  border-color: var(--lime);
+  animation: gentle-rattle 0.32s linear 1;
+}
+.feature-label:after {
+  content: "✦";
+  position: absolute;
+  right: 14px;
+  top: 12px;
+  color: var(--lime);
+  font-size: 15px;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.feature-label:hover:after {
+  opacity: 1;
+}
+#collection-title,
+#collection-title:hover {
+  background: none !important;
+  color: var(--lime) !important;
+  -webkit-text-fill-color: currentColor;
+  background-clip: border-box !important;
+  filter: none;
+  transform: none;
+  overflow: visible;
+  text-shadow: 0 0 24px color-mix(in srgb, var(--lime) 35%, transparent);
+  animation: none;
+}
+#collection-title:hover {
+  animation: gentle-rattle 0.3s linear 1;
+  text-shadow:
+    0 0 12px color-mix(in srgb, var(--lime) 55%, transparent),
+    0 0 30px color-mix(in srgb, var(--lime) 25%, transparent);
+}
+.miku-mode #collection-title {
+  color: #a2fff0 !important;
+  text-shadow:
+    2px 1px #ed8fca50,
+    0 0 25px #39c5bb55;
+}
+h1 em {
+  display: inline-block;
+  position: relative;
+  overflow: visible;
+  transition: text-shadow 0.3s;
+}
+h1 em:hover {
+  animation: gentle-rattle 0.32s linear 1;
+  text-shadow: 0 0 24px color-mix(in srgb, var(--lime) 45%, transparent);
+}
+.miku-mode h1 em {
+  background: none;
+  color: #9ffff0;
+  -webkit-text-fill-color: currentColor;
+  text-shadow:
+    2px 2px #eb9cc444,
+    0 0 20px #39c5bb22;
+}
+.hover-spark {
+  position: absolute;
+  z-index: 15;
+  pointer-events: none;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--lime);
+  -webkit-text-fill-color: var(--lime);
+  text-shadow: 0 0 8px var(--lime);
+  filter: none;
+}
+.brand {
+  position: relative;
+  overflow: visible;
+  transition: filter 0.3s;
+}
+.brand:hover {
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--lime) 45%, transparent));
+}
+.brand:hover .brand-miku-logo {
+  animation: gentle-rattle 0.28s linear 1;
+}
+.brand .brand-ball {
+  display: none;
+}
+.brand-miku-logo {
+  display: block;
+  width: 55px;
+  height: 31px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px #0005);
+}
+.crystal-divider {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 10px;
+}
+.crystal-divider i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--lime);
+  transform: rotate(45deg);
+  opacity: 0.5;
+  box-shadow: 0 0 10px #e4f46515;
+}
+.crystal-divider i:nth-child(3) {
+  width: 15px;
+  height: 15px;
+  background: color-mix(in srgb, var(--lime) 15%, transparent);
+  opacity: 0.9;
+}
+.crystal-divider i:nth-child(even) {
+  width: 4px;
+  height: 4px;
+  background: var(--lime);
+}
+.installation-core {
+  padding: 14px;
+  cursor: pointer;
+  color: var(--lime);
+  transition:
+    box-shadow 0.3s,
+    background 0.3s;
+  overflow: visible;
+}
+.installation-core:hover {
+  box-shadow:
+    0 0 70px color-mix(in srgb, var(--lime) 40%, transparent),
+    inset 0 0 25px color-mix(in srgb, var(--lime) 10%, transparent);
+  background: #254739;
+}
+.installation-core:after {
+  content: "✦";
+  position: absolute;
+  right: -10px;
+  top: -5px;
+  font-size: 20px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.installation-core:hover:after {
+  opacity: 1;
+}
+.installation-core:hover .brand-ball {
+  animation: gentle-rattle 0.35s ease-out 1;
+}
+.miku-emblem {
+  border-radius: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px #39c5bb55);
+}
+.miku-mode .installation-core {
+  width: 135px;
+  height: 86px;
+  border-radius: 18px;
+  background: #0d2139;
+}
+.miku-mode .installation-core:hover .miku-emblem {
+  animation: gentle-rattle 0.3s linear 1;
+}
+.hero-art > img.hero-miku-sticker {
+  display: none;
+  position: absolute;
+  z-index: 4;
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 17px;
+  border: 1px solid #5df3dc55;
+  right: 1%;
+  top: 16%;
+  transform: rotate(8deg);
+  box-shadow: 0 10px 35px #00151a66;
+  pointer-events: none;
+  animation: none;
+  transition: none;
+}
+.miku-mode .hero-art > img.hero-miku-sticker {
+  display: block;
+}
+.miku-mode .hero:before {
+  background:
+    linear-gradient(90deg, #0b1725 20%, #0b1725c9 50%, #0b172550),
+    var(--miku-scene) center/cover;
+  opacity: 0.4;
+}
+.miku-mode .dex-installation {
+  background:
+    linear-gradient(90deg, #0b1725e8, #112833d9, #0b1725e8),
+    var(--miku-scene) center/cover;
+}
+.miku-mode[data-scene="sakura"] {
+  --lime: #ffc1e4;
+  --accent-two: #82eee6;
+  --pink: #ff95c6;
+  --bg: #211729;
+  --panel: #2c2037;
+  --line: #553853;
+}
+.miku-mode[data-scene="sakura"] .topbar {
+  background: #211729f0;
+  border-color: #80556d;
+}
+.miku-mode[data-scene="sakura"] .card-body {
+  background: linear-gradient(130deg, #302138, #25253b);
+}
+.miku-mode[data-scene="snow"] {
+  --lime: #b1edff;
+  --accent-two: #adb8ff;
+  --bg: #0d2135;
+  --panel: #193248;
+  --line: #38566e;
+}
+.miku-mode[data-scene="snow"] .topbar {
+  background: #0d2135f0;
+}
+.miku-mode[data-scene="night"] {
+  --lime: #90e9ff;
+  --accent-two: #c6a0ff;
+  --bg: #090f22;
+  --panel: #131f35;
+  --line: #29385d;
+}
+.miku-mode[data-scene="night"] .topbar {
+  background: #090f22f0;
+}
+.miku-mode[data-scene] {
+  background: var(--bg);
+}
+#miku-studio {
+  max-width: 830px;
+  background: linear-gradient(140deg, #0b202c, #18233a);
+  padding: 30px;
+  color: #e4fff9;
+}
+.studio-heading {
+  position: relative;
+  text-align: center;
+  padding: 8px 0 20px;
+}
+.studio-heading > img {
+  width: 160px;
+  height: 70px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+.studio-heading h2 {
+  margin-bottom: 8px;
+  font-size: 28px;
+}
+.studio-heading p {
+  color: #9bbdc4;
+  font-size: 12px;
+  margin: 0;
+}
+.studio-scenes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.studio-scenes button {
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid #355968;
+  background: #0f2734;
+  text-align: left;
+  overflow: hidden;
+  position: relative;
+  transition:
+    border-color 0.3s,
+    transform 0.3s;
+}
+.studio-scenes button:hover {
+  transform: translateY(-4px);
+  border-color: #5df3dc;
+}
+.studio-scenes button[aria-pressed="true"] {
+  border-color: #5df3dc;
+  box-shadow: 0 0 18px #39c5bb25;
+}
+.studio-scenes img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+.studio-scenes span {
+  padding: 13px;
+  display: flex;
+  justify-content: space-between;
+  color: #d6f6ef;
+}
+.studio-scenes i {
+  font-style: normal;
+  color: #5df3dc;
+  opacity: 0;
+}
+.studio-scenes [aria-pressed="true"] i {
+  opacity: 1;
+}
+.studio-dance {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 25px;
+  position: relative;
+}
+.studio-dance button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: #112a38;
+  border: 1px solid #326270;
+  padding: 10px 20px 10px 10px;
+  border-radius: 12px;
+  color: #b8fff1;
+}
+.studio-dance img {
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.studio-chibi {
+  transform: rotate(5deg);
+  border: 1px solid #5df3dc55;
+}
+.studio-dance button:hover {
+  box-shadow: 0 0 30px #39c5bb22;
+}
+#theme-transition > img:not(.transition-character) {
+  width: 230px;
+  height: 105px;
+  object-fit: contain;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+#theme-transition > .transition-character {
+  position: absolute;
+  bottom: 16%;
+  right: 19%;
+  width: 110px;
+  height: 110px;
+  border-radius: 18px;
+  box-shadow: 0 0 50px #39c5bb44;
+  animation: gentle-rattle 0.35s ease-out 1;
+}
+.motion-off .hover-spark {
+  display: none;
+}
+.motion-off .feature-label:hover,
+.motion-off h1 em:hover,
+.motion-off #collection-title:hover {
+  animation: none !important;
+}
+@keyframes gentle-rattle {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0);
+  }
+  25% {
+    transform: translate(1px, -1px) rotate(0.35deg);
+  }
+  75% {
+    transform: translate(-1px, 1px) rotate(-0.35deg);
+  }
+}
+@keyframes emblem-bounce {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-5px) scale(1.08);
+  }
+}
+@media (max-width: 1000px) {
+  .hero-hitbox {
+    height: 300px;
+  }
+  .hero-hitbox #hero-image.pixel {
+    width: 65%;
+    height: 65%;
+  }
+}
+@media (max-width: 700px) {
+  .hero-hitbox {
+    width: 85%;
+    height: 315px;
+  }
+  .miku-mode .hero-hitbox {
+    width: 265px;
+    height: 300px;
+  }
+  .brand-miku-logo {
+    width: 40px;
+    height: 24px;
+  }
+  .topbar .brand {
+    gap: 5px;
+    font-size: 16px;
+  }
+  .topbar nav {
+    gap: 10px;
+  }
+  .hero-miku-sticker {
+    width: 62px;
+    height: 62px;
+    right: 0;
+    top: 12%;
+  }
+  .miku-mode .installation-core {
+    width: 90px;
+    height: 64px;
+    padding: 9px;
+  }
+  .studio-scenes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .studio-scenes img {
+    height: 160px;
+  }
+  #miku-studio {
+    padding: 25px 18px;
+  }
+  .studio-heading > img {
+    width: 130px;
+  }
+  .studio-dance {
+    gap: 14px;
+  }
+  .studio-dance img {
+    width: 58px;
+    height: 58px;
+  }
+  .studio-dance button {
+    padding-right: 13px;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .crystal-divider {
+    gap: 14px;
+  }
+  .decor-divider {
+    gap: 20px;
+  }
+  #theme-transition > .transition-character {
+    right: 15%;
+    width: 85px;
+    height: 85px;
+  }
+}
+/* github: ImReallyGoodAtCookingRice | discord: imreallygoodatcookingrice */
+@media (max-width: 700px) {
+  .hero-art > img.hero-miku-sticker {
+    width: 62px;
+    height: 62px;
+    right: 0;
+    top: 12%;
+  }
+}
+
+/* Keep the character, title and label in their own space. */
+.hero-art { min-height: 570px; }
+.hero-hitbox, .miku-mode .hero-hitbox {
+  position: absolute; top: 110px; width: 320px; max-width: 82%; height: 320px;
+}
+.hero-hitbox #hero-image { min-height: 0; max-height: 100%; }
+.hero-art .art-word, .miku-mode .hero-art .art-word {
+  top: 44px; z-index: 1; font-size: clamp(65px, 7vw, 108px);
+  transform: rotate(-8deg); letter-spacing: -4px;
+}
+.miku-mode .hero-hitbox { width: 320px; height: 340px; top: 105px; }
+.miku-mode .hero-hitbox #hero-image {
+  border-radius: 50%; transform: none; object-position: 50% center;
+}
+.miku-mode .hero-hitbox #hero-image[src*="stage-classic"],
+.studio-scenes [data-scene="classic"] img { object-position: 100% center; }
+.miku-mode .hero-hitbox #hero-image[src*="stage-night"],
+.studio-scenes [data-scene="night"] img { object-position: 100% center; }
+.hero-art .feature-label { bottom: 12px; left: 50%; transform: translateX(-50%); }
+.hero-art .feature-label:hover { animation-name: label-greeting; }
+@keyframes label-greeting {
+  0%,100% { transform: translateX(-50%) rotate(0); }
+  25% { transform: translateX(-50%) rotate(.6deg); }
+  75% { transform: translateX(-50%) rotate(-.6deg); }
+}
+.hero-motion { bottom: -23px; }
+.dex-installation {
+  transition: box-shadow .35s, border-color .35s;
+}
+.dex-installation:hover, .dex-installation:focus-within {
+  border-color: var(--lime);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--lime) 24%, transparent),
+    inset 0 0 35px color-mix(in srgb, var(--lime) 12%, transparent);
+}
+.miku-mode .dex-installation {
+  background: radial-gradient(ellipse at 50% 50%, #39c5bb18, transparent 65%),
+    linear-gradient(120deg, #102e39, #0c1828);
+}
+.studio-scenes { align-items: stretch; margin-inline: auto; }
+.studio-scenes span { justify-content: center; gap: 12px; }
+.studio-scenes i { position: absolute; right: 12px; }
+@media (max-width: 700px) {
+  .hero-art { min-height: 510px; margin-bottom: 30px; }
+  .hero-hitbox, .miku-mode .hero-hitbox { width: 265px; height: 280px; top: 100px; }
+  .hero-art .art-word, .miku-mode .hero-art .art-word { top: 35px; font-size: 76px; }
+  .hero-art .feature-label { bottom: 5px; }
+  .hero-motion { bottom: -25px; }
+}
+@media (max-width:700px){
+ .topbar{display:grid;grid-template-columns:1fr auto;height:auto;min-height:76px;gap:0;padding:8px 12px 0}
+ .topbar .brand{grid-column:1;grid-row:1;justify-self:start}
+ .topbar .trainer{grid-column:2;grid-row:1;justify-self:end}
+ .topbar nav{grid-column:1/-1;grid-row:2;display:flex;width:100%;height:38px;min-width:0;justify-content:space-between;gap:5px}
+ .topbar .nav-button{padding:0 3px;white-space:nowrap;display:inline-flex;align-items:center;font-size:10px}
+}

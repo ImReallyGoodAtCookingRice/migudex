@@ -1,0 +1,68 @@
+{
+  "sourceRevision": "f6e693c38049e210f0101284c1fe529039685174",
+  "sourceRetrieved": "2026-11-05T16:59:18.279Z",
+  "engine": "Pokémon Showdown 0.11.11",
+  "formats": 126,
+  "totalSource": 19749,
+  "supported": 16681,
+  "validInitialChoices": 16193,
+  "rejectedInitialChoices": 488,
+  "unsupported": 3068,
+  "exceptions": 0,
+  "byGeneration": {
+    "1": {
+      "supported": 319,
+      "valid": 307,
+      "invalid": 12,
+      "unsupported": 295
+    },
+    "2": {
+      "supported": 554,
+      "valid": 546,
+      "invalid": 8,
+      "unsupported": 0
+    },
+    "3": {
+      "supported": 988,
+      "valid": 954,
+      "invalid": 34,
+      "unsupported": 0
+    },
+    "4": {
+      "supported": 1569,
+      "valid": 1390,
+      "invalid": 179,
+      "unsupported": 26
+    },
+    "5": {
+      "supported": 2297,
+      "valid": 2197,
+      "invalid": 100,
+      "unsupported": 135
+    },
+    "6": {
+      "supported": 2528,
+      "valid": 2486,
+      "invalid": 42,
+      "unsupported": 365
+    },
+    "7": {
+      "supported": 2566,
+      "valid": 2545,
+      "invalid": 21,
+      "unsupported": 219
+    },
+    "8": {
+      "supported": 2511,
+      "valid": 2498,
+      "invalid": 13,
+      "unsupported": 978
+    },
+    "9": {
+      "supported": 3349,
+      "valid": 3270,
+      "invalid": 79,
+      "unsupported": 1050
+    }
+  }
+}

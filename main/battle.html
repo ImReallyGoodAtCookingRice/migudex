@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <style>@view-transition { navigation: auto }</style>
+    <script src="navigation.js"></script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1113">
+  <title>Local battle room · MIGUDEX</title>
+  <link rel="icon" href="favicon.svg"><link rel="stylesheet" href="hub.css"><link rel="stylesheet" href="experience.css"><link rel="stylesheet" href="battle-room.css">
+  <script defer src="experience.js"></script><script defer src="home.js"></script>
+  <script defer src="data/workbench-api.js"></script><script defer src="domain/team-backup.js"></script>
+  <script defer src="battle-practice.js"></script><script defer src="battle-room.js"></script>
+</head>
+<body class="battle-room">
+  <a class="skip" href="#main">Skip to battle room</a>
+  <header class="hub-header"><a class="hub-brand" href="index.html"><img src="assets/miku/miku-logo.svg" alt="">MIGUDEX<span>✦</span></a>
+    <nav aria-label="Main navigation"><a href="pokedex.html">Pokédex</a><a href="competitive.html">Workbench</a><a href="battle.html" aria-current="page">Battle room</a></nav>
+    <button class="theme-button" type="button">Miku colors</button>
+  </header>
+  <main id="main" class="room">
+    <section id="setup" class="room-setup" aria-labelledby="setup-title">
+      <div class="room-intro"><div class="room-portrait"><img src="assets/art/149.webp" width="320" height="320" alt="Dragonite"></div>
+        <div><h1 id="setup-title">Local battle room</h1><p>Test a team against the CPU or pass the device to a second trainer. Choose your rules and bring both teams.</p></div>
+      </div>
+      <div class="room-config">
+        <div class="room-grid"><label>Battle format<select id="battle-format" disabled></select></label>
+          <label>Opponent<select id="battle-mode"><option value="cpu">CPU trainer</option><option value="local">Two players · one device</option></select></label></div>
+        <div id="team-sources" class="room-grid"></div>
+        <p id="setup-status" role="status">Loading battle formats…</p>
+        <div class="room-buttons"><button type="button" class="primary" id="start-battle" disabled>Start battle</button>
+        <button type="button" id="retry-setup" class="secondary" hidden>Retry loading formats</button></div>
+      </div>
+    </section>
+    <section id="arena" class="room-arena" aria-labelledby="battle-heading" hidden>
+      <div class="room-head"><div><p class="room-format" id="rules-label"></p><h1 id="battle-heading" tabindex="-1">Battlefield</h1></div><button type="button" class="secondary" id="back-setup">Return to setup</button></div>
+      <div id="field" class="room-field" aria-label="Active Pokémon"></div>
+      <p id="conditions" class="room-conditions"></p>
+      <section class="room-console" aria-labelledby="decision-title">
+        <h2 id="decision-title" tabindex="-1">Preparing the first turn</h2>
+        <div id="choices"></div><p id="battle-status" role="status" aria-live="polite"></p>
+      </section>
+      <details class="room-log"><summary>Battle record</summary><ol id="events" reversed></ol></details>
+    </section>
+  </main>
+</body></html>

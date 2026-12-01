@@ -1,0 +1,193 @@
+/* Prasant Baral | MIGUDEX holographic collection */
+body.dex-page {
+  --bg:#0d1113; --panel:#171d20; --line:#303a3d; --muted:#a1adae;
+  --text:#f4f3e9; --lime:#e4fc70; --dex-coral:#ff845e;
+  background:radial-gradient(ellipse at 0 8%,#ff845e0b,transparent 35%),var(--bg);
+}
+body.dex-page.miku-mode {--bg:#09131f;--panel:#112432;--line:#2b4653;--lime:#6bf5df;--dex-coral:#ff9ed6;--text:#eefbfa;--muted:#a2bcc2}
+body.dex-page.miku-mode[data-scene="sakura"] {--bg:#201322;--panel:#2c1b32;--line:#51334e;--lime:#ffc1e4;--dex-coral:#82eee6}
+body.dex-page.miku-mode[data-scene="snow"] {--bg:#0d1b2a;--panel:#172f42;--line:#36536b;--lime:#b1edff;--dex-coral:#c0baff}
+body.dex-page.miku-mode[data-scene="night"] {--bg:#090f20;--panel:#121f34;--line:#29395c;--lime:#90e9ff;--dex-coral:#c6a0ff}
+.dex-page .topbar {background:color-mix(in srgb,var(--bg) 91%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(22px);box-shadow:0 8px 35px #0002}
+.dex-page .topbar .brand {letter-spacing:-1px}
+.dex-page .topbar nav {gap:24px}
+.dex-page .nav-button {font-weight:600;letter-spacing:.2px}
+.dex-page .nav-button.active:after {height:3px;border-radius:3px;background:var(--lime);box-shadow:0 0 12px color-mix(in srgb,var(--lime) 35%,transparent)}
+.dex-page .nav-button span {border:1px solid var(--line);border-radius:5px;background:var(--panel);padding:3px 6px;color:var(--muted)}
+.dex-page .trainer img {box-shadow:0 0 0 5px color-mix(in srgb,var(--lime) 6%,transparent)}
+.dex-page .hero {position:relative;max-width:1600px;margin:auto;padding:58px 5% 65px;gap:4%;isolation:isolate}
+.dex-page .hero:after {content:"";position:absolute;inset:auto 5% 0;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);pointer-events:none}
+.dex-page .hero h1 {font-size:clamp(43px,4.8vw,73px);line-height:1.06;letter-spacing:-3.3px;max-width:750px;margin-top:26px}
+.dex-page .hero h1 em {color:var(--lime);text-shadow:0 3px 0 color-mix(in srgb,var(--dex-coral) 22%,transparent),0 0 38px color-mix(in srgb,var(--lime) 12%,transparent)}
+.dex-page .hero-glyphs {color:var(--dex-coral);gap:18px}
+.dex-page .hero-glyphs .glyph-line {background:linear-gradient(90deg,var(--dex-coral),transparent)}
+.dex-page .dex-fact {border:1px solid var(--line);border-left:3px solid var(--lime);border-radius:0 18px 18px 0;padding:20px 22px;margin-top:28px;max-width:510px;background:linear-gradient(120deg,color-mix(in srgb,var(--panel) 85%,transparent),transparent);box-shadow:0 15px 35px #0001}
+.dex-page .fact-heading>span {font-size:9px;letter-spacing:1.7px}
+.dex-page .dex-fact p {font-size:13px;line-height:1.8;color:var(--text);margin:12px 0}
+.dex-page #new-fact {width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--lime) 8%,transparent);border:1px solid color-mix(in srgb,var(--lime) 20%,transparent)}
+.dex-page .fact-source {color:var(--muted);font-size:10px}
+.dex-page .hero-actions {gap:12px;margin-top:24px}
+.dex-page .button {border-radius:10px;min-height:48px;padding:15px 23px;font-size:12px;font-weight:700;position:relative;isolation:isolate;transition:background .25s,border-color .25s,box-shadow .25s,transform .25s}
+.dex-page .button.primary {background:var(--lime);color:#171d13;border:1px solid var(--lime);box-shadow:0 7px 24px color-mix(in srgb,var(--lime) 10%,transparent)}
+.dex-page .button.primary:hover {box-shadow:0 0 28px color-mix(in srgb,var(--lime) 25%,transparent),inset 0 0 20px #ffffff30;transform:translateY(-2px)}
+.dex-page .theme-toggle {border:1px solid color-mix(in srgb,var(--dex-coral) 45%,var(--line));background:linear-gradient(120deg,color-mix(in srgb,var(--dex-coral) 9%,var(--panel)),var(--panel));color:var(--text)}
+.dex-page .theme-icon {color:var(--dex-coral)}
+.dex-page .hero-facts {gap:0;margin-top:32px;max-width:400px}
+.dex-page .hero-facts>div {padding:0 26px;border-right:1px solid var(--line)}
+.dex-page .hero-facts>div:first-child {padding-left:0}
+.dex-page .hero-facts>div:last-child {border:0}
+.dex-page .hero-facts strong {font-size:27px;letter-spacing:-1px}
+.dex-page .hero-facts span {color:var(--muted);font-size:8px;letter-spacing:1.8px}
+.dex-page .hero-art {min-height:590px;isolation:isolate}
+.dex-hero-field {position:absolute;width:min(100%,510px);height:510px;top:23px;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at 48% 50%,color-mix(in srgb,var(--lime) 13%,transparent),transparent 64%);z-index:0}
+.dex-hero-field:before {content:"";position:absolute;inset:20px;border:1px solid color-mix(in srgb,var(--dex-coral) 24%,transparent);border-radius:50%;border-left-color:transparent;border-bottom-color:transparent;transform:rotate(-35deg)}
+.dex-hero-field:after {content:"";position:absolute;inset:85px;border-radius:50%;background:repeating-conic-gradient(from 10deg,var(--lime) 0deg 1deg,transparent 1deg 12deg);mask:radial-gradient(transparent 68%,#000 69% 70%,transparent 71%);opacity:.4}
+.dex-hero-field i {position:absolute;width:7px;height:7px;border:1px solid var(--dex-coral);transform:rotate(45deg);box-shadow:0 0 12px color-mix(in srgb,var(--dex-coral) 30%,transparent)}
+.dex-hero-field i:nth-child(1){top:10%;left:12%}.dex-hero-field i:nth-child(2){bottom:10%;right:12%}.dex-hero-field i:nth-child(3){top:50%;right:1%;width:4px;height:4px;background:var(--lime)}.dex-hero-field i:nth-child(4){top:75%;left:9%;width:4px;height:4px;background:var(--lime)}
+.dex-page .hero-art:before {background:radial-gradient(ellipse,#e4fc7018,transparent 63%)}
+.dex-page.miku-mode .hero-art:before {background:radial-gradient(ellipse,#6bf5df22,transparent 63%)}
+.dex-page .orbit {border-color:color-mix(in srgb,var(--lime) 27%,transparent);width:370px;height:370px;max-width:90%}
+.dex-page .orbit.second {width:460px;height:460px;max-width:99%;border-style:dashed;opacity:.3}
+.dex-page .orbit.third {width:480px;height:230px;max-width:98%;border-color:color-mix(in srgb,var(--dex-coral) 35%,transparent)}
+.dex-page .hero-art .art-word {font-size:clamp(67px,7.1vw,112px);top:40px;letter-spacing:-5px;-webkit-text-stroke:1px color-mix(in srgb,var(--lime) 35%,transparent);opacity:.85}
+.dex-page .hero-hitbox {top:125px;width:320px;height:320px}
+.dex-page .hero-hitbox #hero-image {filter:drop-shadow(0 20px 22px #0005)}
+.dex-page .hero-hover .hero-hitbox #hero-image {filter:drop-shadow(0 17px 26px color-mix(in srgb,var(--lime) 28%,transparent))}
+.dex-page.miku-mode .hero-hitbox {top:118px;width:320px;height:340px}
+.dex-page.miku-mode .hero-hitbox #hero-image {border:1px solid color-mix(in srgb,var(--lime) 70%,transparent);box-shadow:0 0 0 9px color-mix(in srgb,var(--lime) 4%,transparent),0 0 0 20px color-mix(in srgb,var(--dex-coral) 4%,transparent),0 20px 50px #0003}
+.dex-page .hero-art .feature-label {bottom:10px;min-width:250px;padding:17px 22px;border:1px solid color-mix(in srgb,var(--lime) 35%,var(--line));border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--lime) 7%,var(--panel)),var(--panel));backdrop-filter:blur(20px);box-shadow:0 18px 40px #0004,inset 0 1px 0 #ffffff09}
+.dex-page .feature-label>span:first-child {font-size:8px;letter-spacing:2px}
+.dex-page .feature-label strong {font-size:25px}
+.dex-page .hero-open {width:45px;height:45px;right:6%;bottom:45px;background:var(--panel);border:1px solid var(--line);transition:background .25s,box-shadow .25s}
+.dex-page .hero-open:hover {background:var(--lime);color:var(--bg);box-shadow:0 0 24px color-mix(in srgb,var(--lime) 30%,transparent)}
+.dex-page .hero-motion {bottom:-21px;font-size:9px;color:var(--muted)}
+.dex-page .art-coordinate {top:5px;font-size:8px;letter-spacing:2px;color:var(--muted)}
+.dex-page .decor-divider {height:72px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--lime) 4%,transparent),transparent)}
+.dex-page .collection {max-width:1600px;margin:auto;padding:55px 5% 35px}
+.dex-page .section-heading {align-items:end;margin-bottom:25px;gap:25px}
+.dex-page .section-heading .eyebrow {color:var(--dex-coral);font-size:9px;letter-spacing:2.3px}
+.dex-page #collection-title {font-size:clamp(31px,3.6vw,50px);line-height:1.13;text-shadow:0 0 28px color-mix(in srgb,var(--lime) 13%,transparent);letter-spacing:-2px}
+.dex-page .text-button {font-size:10px;color:var(--muted)}
+.dex-page .text-button:hover {color:var(--lime)}
+.dex-controls {position:relative;border:1px solid var(--line);border-radius:18px;padding:19px 19px 0;margin-bottom:25px;background:linear-gradient(140deg,color-mix(in srgb,var(--panel) 80%,transparent),var(--bg));box-shadow:inset 0 1px 0 #ffffff06}
+.dex-page .search-row {gap:12px;margin-bottom:17px}
+.dex-page .search {background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:58px;transition:box-shadow .2s,border-color .2s}
+.dex-page .search:focus-within {border-color:var(--lime);box-shadow:0 0 0 3px color-mix(in srgb,var(--lime) 7%,transparent)}
+.dex-page .search>span {color:var(--lime);font-size:27px;margin-left:2px}
+.dex-page .search input {font-size:12px;color:var(--text)}
+.dex-page .search kbd {background:var(--panel);border-color:var(--line);color:var(--muted)}
+.dex-page .fancy-select {background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 13px;min-width:180px}
+.dex-page .select-caption {color:var(--muted);font-size:8px}
+.dex-page .select-trigger {font-size:12px;color:var(--text)}
+.dex-page .select-menu {background:var(--panel);border-color:var(--line);border-radius:12px;padding:6px;box-shadow:0 22px 50px #0007}
+.dex-page .select-menu [role=option] {border-radius:7px;font-size:12px;padding:10px}
+.dex-page .select-menu [role=option]:hover,.dex-page .select-menu [role=option]:focus {background:color-mix(in srgb,var(--lime) 10%,transparent);color:var(--lime)}
+.dex-page .select-menu [aria-selected=true] {background:color-mix(in srgb,var(--lime) 7%,transparent);color:var(--lime)}
+.dex-page .type-bar {gap:7px;margin:0;padding:0 0 15px}
+.dex-page .type-filter {font-size:10px;padding:8px 12px;min-height:34px;border:1px solid var(--line);background:var(--panel);border-radius:7px;color:var(--muted);font-weight:500}
+.dex-page .type-filter.active {background:var(--lime);border-color:var(--lime);color:#152019;box-shadow:0 0 15px color-mix(in srgb,var(--lime) 12%,transparent)}
+.dex-page .type-filter:hover:not(.active) {border-color:var(--lime);color:var(--text);box-shadow:inset 0 1px 0 #ffffff0a}
+.dex-page .type-dot {width:6px;height:6px;box-shadow:0 0 8px currentColor}
+.dex-page .results-row {border-top:1px solid var(--line);padding:15px 0;margin:0;gap:15px}
+.dex-page .results-row p {font-size:10px;color:var(--muted)}
+.dex-page .display-options {gap:14px}
+.dex-page .display-options label {font-size:10px;color:var(--muted)}
+.dex-page .display-options input {accent-color:var(--lime);width:13px;height:13px}
+.dex-page .pokemon-grid {gap:20px}
+.dex-page .pokemon-card {position:relative;border:1px solid color-mix(in srgb,var(--wash) 34%,var(--line));background:var(--panel);border-radius:18px;isolation:isolate;box-shadow:0 12px 30px #0002;transition:transform .3s,border-color .3s,box-shadow .3s}
+.dex-page .pokemon-card:before {content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(130deg,transparent 30%,#ffffff0a 40%,#ffffff21 43%,transparent 46%);background-size:250% 100%;background-position:100% 0;opacity:0;pointer-events:none;z-index:4;transition:opacity .4s,background-position .65s}
+.dex-page .pokemon-card:hover,.dex-page .pokemon-card:focus-within {transform:translateY(-6px);border-color:var(--wash);box-shadow:0 18px 38px #0005,0 0 28px color-mix(in srgb,var(--wash) 20%,transparent)}
+.dex-page .pokemon-card:hover:before,.dex-page .pokemon-card:focus-within:before {opacity:1;background-position:-50% 0}
+.dex-page .card-stage {height:205px;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--wash) 34%,transparent),transparent 67%),linear-gradient(150deg,color-mix(in srgb,var(--wash) 15%,var(--bg)),var(--bg));border-bottom:1px solid color-mix(in srgb,var(--wash) 20%,var(--line));overflow:hidden}
+.dex-page .card-stage:before {width:150px;height:150px;border:1px solid color-mix(in srgb,var(--wash) 42%,transparent);top:32px;box-shadow:0 0 0 15px color-mix(in srgb,var(--wash) 4%,transparent),0 0 0 30px color-mix(in srgb,var(--wash) 3%,transparent);z-index:-1;transition:transform .55s}
+.dex-page .card-stage:after {inset:10px;background:linear-gradient(var(--wash),var(--wash)) left top/17px 1px no-repeat,linear-gradient(var(--wash),var(--wash)) left top/1px 17px no-repeat,linear-gradient(var(--wash),var(--wash)) right bottom/17px 1px no-repeat,linear-gradient(var(--wash),var(--wash)) right bottom/1px 17px no-repeat;opacity:.35;z-index:-1}
+.dex-page .pokemon-card:hover .card-stage:before {transform:translateX(-50%) scale(1.08)}
+.dex-page .number {color:var(--wash);font-size:9px;top:17px;left:17px;letter-spacing:1.4px}
+.dex-page .favorite {width:29px;height:29px;border:1px solid color-mix(in srgb,var(--wash) 35%,var(--line));background:#111b21c9;color:var(--wash);top:12px;right:12px;transition:box-shadow .2s,background .2s}
+.dex-page .favorite:hover,.dex-page .favorite.saved {background:var(--wash);color:var(--bg);box-shadow:0 0 15px color-mix(in srgb,var(--wash) 30%,transparent)}
+.dex-page .art-open {padding:25px 25px 8px}
+.dex-page .art-open img {height:168px;filter:drop-shadow(0 12px 10px #0007)}
+.dex-page .pokemon-card:hover .art-open img {transform:translateY(-3px) scale(1.05)}
+.dex-page .art-open img.pixel {height:116px;max-width:145px}
+.dex-page .card-body,.dex-page.miku-mode .card-body,.dex-page.miku-mode[data-scene=sakura] .card-body {padding:18px 18px 14px;background:linear-gradient(145deg,color-mix(in srgb,var(--wash) 4%,var(--panel)),var(--panel))}
+.dex-page .card-title {gap:7px;margin-bottom:12px;align-items:baseline}
+.dex-page .card-title button {font-size:19px;color:var(--text);letter-spacing:-.5px}
+.dex-page .card-title>span {font-size:7px;letter-spacing:1px;color:var(--muted);white-space:nowrap}
+.dex-page .tag {border:1px solid color-mix(in srgb,var(--type) 24%,transparent);background:color-mix(in srgb,var(--type) 9%,transparent);border-radius:5px;padding:4px 8px;font-size:8px;letter-spacing:.3px}
+.dex-page .card-bottom {border-top:1px solid var(--line);margin-top:17px;padding-top:10px;gap:10px}
+.dex-page .card-bottom button {font-size:9px;color:var(--muted);transition:color .2s}
+.dex-page .card-bottom button.selected,.dex-page .card-bottom button:hover {color:var(--lime)}
+.dex-page .load-row .button {background:var(--panel);border:1px solid var(--line);border-radius:30px;padding-inline:28px;color:var(--lime)}
+.dex-page .load-row {margin-top:30px}
+.dex-page .dex-installation {max-width:1440px;height:320px;margin:35px 5% 65px;border:1px solid color-mix(in srgb,var(--lime) 35%,var(--line));border-radius:30px;background:radial-gradient(ellipse at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--lime) 12%,transparent),transparent 65%),linear-gradient(130deg,var(--panel),var(--bg));box-shadow:inset 0 1px 0 #ffffff0c,0 20px 60px #0002;transition:box-shadow .35s,border-color .35s}
+.dex-page .dex-installation:before {content:"";position:absolute;inset:8px;border:1px solid color-mix(in srgb,var(--lime) 12%,transparent);border-radius:23px;pointer-events:none}
+.dex-page .dex-installation:hover,.dex-page .dex-installation:focus-within {box-shadow:0 0 35px color-mix(in srgb,var(--lime) 22%,transparent),inset 0 0 50px color-mix(in srgb,var(--lime) 7%,transparent);border-color:var(--lime)}
+.dex-page .installation-grid {opacity:.6;mask:radial-gradient(ellipse,#000,transparent 75%)}
+.dex-page .installation-core {box-shadow:0 0 0 12px color-mix(in srgb,var(--lime) 3%,transparent),0 0 0 26px color-mix(in srgb,var(--lime) 2%,transparent);background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid color-mix(in srgb,var(--lime) 50%,var(--line))}
+.dex-page .installation-orbit {border-color:color-mix(in srgb,var(--lime) 24%,transparent)}
+.dex-page .satellite {filter:drop-shadow(0 12px 15px #0006)}
+.dex-page footer {border-top:1px solid var(--line);background:var(--bg)}
+.dex-page .socials a,.dex-page .socials button {border-color:var(--line);background:var(--panel);border-radius:8px}
+.dex-page dialog {border:1px solid color-mix(in srgb,var(--lime) 30%,var(--line));border-radius:22px;background:var(--panel);box-shadow:0 40px 120px #000b,0 0 0 7px #ffffff03}
+.dex-page dialog::backdrop {background:#04080dd9;backdrop-filter:blur(14px) saturate(.7)}
+.dex-page .dialog-close {background:var(--bg);color:var(--text);border:1px solid var(--line);width:36px;height:36px;transition:color .2s,border-color .2s}
+.dex-page .dialog-close:hover {color:var(--lime);border-color:var(--lime)}
+.dex-page .detail-hero {background:radial-gradient(ellipse at 17% 55%,color-mix(in srgb,var(--wash) 23%,transparent),transparent 57%),linear-gradient(140deg,var(--bg),var(--panel));border-bottom:1px solid var(--line)}
+.dex-page .detail-art {position:relative;isolation:isolate}
+.dex-page .detail-art:before {content:"";position:absolute;width:210px;height:210px;max-width:85%;border:1px solid color-mix(in srgb,var(--wash) 35%,transparent);border-radius:50%;box-shadow:0 0 0 17px color-mix(in srgb,var(--wash) 4%,transparent);z-index:-1}
+.dex-page .detail-art img {filter:drop-shadow(0 20px 18px #0005);animation:none}
+.dex-page .detail-heading h2 {font-size:45px;letter-spacing:-2px}
+.dex-page .detail-heading>.eyebrow {color:var(--wash)}
+.dex-page .detail-heading>p,.dex-page .detail-panel p {color:var(--muted)}
+.dex-page .detail-actions button {background:var(--bg);border:1px solid var(--line);border-radius:7px;font-size:10px;min-height:36px}
+.dex-page .detail-actions button.selected {background:color-mix(in srgb,var(--lime) 10%,var(--bg));border-color:var(--lime)}
+.dex-page .detail-tabs {gap:8px;padding:12px 22px;background:var(--bg)}
+.dex-page .detail-tabs button {padding:10px 17px;border:1px solid transparent;border-radius:7px;font-size:11px}
+.dex-page .detail-tabs button.active {border-color:color-mix(in srgb,var(--lime) 25%,var(--line));background:color-mix(in srgb,var(--lime) 8%,transparent)}
+.dex-page .measurement {border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:16px}
+.dex-page .ability {background:var(--bg);border-radius:8px}
+.dex-page .stat-track {height:7px;background:var(--bg);border:1px solid var(--line)}
+.dex-page .stat-fill {background:linear-gradient(90deg,var(--dex-coral),var(--lime));box-shadow:0 0 12px color-mix(in srgb,var(--lime) 30%,transparent)}
+.dex-page .evolution-item {background:var(--bg);border-radius:12px;border:1px solid var(--line);padding:15px}
+.dex-page .evolution-item.current {border-color:var(--lime);box-shadow:inset 0 0 20px color-mix(in srgb,var(--lime) 5%,transparent)}
+.dex-page .compare-bar {border:1px solid color-mix(in srgb,var(--lime) 35%,var(--line));background:color-mix(in srgb,var(--bg) 95%,transparent);border-radius:18px;backdrop-filter:blur(18px);box-shadow:0 10px 50px #0008}
+.dex-page #miku-studio {background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--lime) 10%,transparent),transparent 60%),var(--panel)}
+.dex-page .studio-scenes button {background:var(--bg);border-color:var(--line);border-radius:14px;transition:border-color .3s,box-shadow .3s,transform .3s}
+.dex-page .studio-scenes button:hover {box-shadow:0 10px 24px #0005,0 0 20px color-mix(in srgb,var(--lime) 15%,transparent);transform:translateY(-5px)}
+.dex-page .studio-scenes button[aria-pressed=true] {border-color:var(--lime);box-shadow:0 0 22px color-mix(in srgb,var(--lime) 15%,transparent)}
+.dex-page .studio-dance button {background:var(--bg);border-color:var(--line);border-radius:14px}
+@media(min-width:1650px){.dex-page .dex-installation{margin-inline:auto}}
+@media(max-width:1100px){
+ .dex-page .topbar nav{gap:16px}.dex-page .hero{padding-top:35px;gap:2%}.dex-page .hero h1{font-size:clamp(40px,5.5vw,59px);letter-spacing:-2.6px}.dex-page .hero-facts>div{padding-inline:20px}.dex-page .hero-art{min-height:560px}.dex-hero-field{height:450px;top:40px}.dex-page .hero-hitbox{width:290px;height:300px}.dex-page.miku-mode .hero-hitbox{width:290px;height:320px}.dex-page .hero-art .feature-label{bottom:5px;min-width:230px}.dex-page .fancy-select{min-width:155px}.dex-page .display-options{gap:10px}.dex-page .pokemon-grid{gap:14px}.dex-page .card-stage{height:190px}.dex-page .art-open img{height:155px}.dex-page .card-body{padding:15px}.dex-page .card-title button{font-size:17px}
+}
+@media(max-width:700px){
+ .dex-page .topbar{padding:10px 5% 0;gap:2px}.dex-page .topbar nav{gap:5px;height:40px}.dex-page .topbar .nav-button{font-size:9px;padding:0 2px}.dex-page .nav-button span{padding:2px 4px;font-size:8px}.dex-page .hero{padding:35px 5% 45px;gap:0}.dex-page .hero h1{font-size:clamp(37px,8.4vw,55px);letter-spacing:-2px;margin:20px 0}.dex-page .hero-glyphs{gap:14px}.dex-page .dex-fact{padding:16px 18px;margin-top:22px;max-width:none}.dex-page .dex-fact p{font-size:12px}.dex-page .button{padding:13px 16px;min-height:45px;font-size:11px}.dex-page .hero-actions{gap:8px;flex-wrap:wrap}.dex-page .hero-facts{margin-top:27px}.dex-page .hero-facts>div{padding-inline:21px}.dex-page .hero-facts strong{font-size:24px}.dex-page .hero-art{min-height:520px;margin-top:30px;margin-bottom:25px}.dex-hero-field{width:100%;height:400px;top:25px}.dex-page .hero-art .art-word,.dex-page.miku-mode .hero-art .art-word{font-size:clamp(65px,17vw,100px);top:30px;letter-spacing:-4px}.dex-page .hero-hitbox,.dex-page.miku-mode .hero-hitbox{width:265px;height:280px;top:105px}.dex-page .hero-art .feature-label{bottom:8px;min-width:220px;padding:15px 18px}.dex-page .hero-open{width:36px;height:36px;right:0;bottom:44px;font-size:19px}.dex-page .hero-motion{bottom:-20px;font-size:8px}.dex-page .orbit{width:310px;height:310px}.dex-page .orbit.second{width:350px;height:350px}.dex-page .orbit.third{width:330px;height:185px}.dex-page .hero-art .spark{right:8%;top:60px;font-size:28px}.dex-page .decor-divider{height:57px}.dex-page .collection{padding:35px 5%}.dex-page .section-heading{gap:15px;align-items:start;flex-wrap:wrap}.dex-page #collection-title{font-size:32px;letter-spacing:-1.5px}.dex-page .section-heading .text-button{font-size:9px}.dex-controls{padding:13px 13px 0;border-radius:14px;margin-bottom:20px}.dex-page .search-row{gap:9px;flex-wrap:wrap}.dex-page .search{width:100%;min-height:50px}.dex-page .search input{font-size:11px}.dex-page .fancy-select{min-width:0;flex:1;max-width:calc(50% - 5px);padding:10px}.dex-page .select-trigger{font-size:11px;gap:7px}.dex-page .select-menu{min-width:180px}.dex-page .type-bar{gap:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.dex-page .type-filter{padding:7px 10px;min-height:32px;font-size:9px;flex-shrink:0}.dex-page .results-row{padding:12px 0;gap:10px;flex-wrap:wrap}.dex-page .display-options{gap:10px;flex-wrap:wrap}.dex-page .display-options label{font-size:9px}.dex-page .results-row p{font-size:9px}.dex-page .pokemon-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dex-page .pokemon-card{border-radius:13px}.dex-page .card-stage{height:165px}.dex-page .card-stage:before{width:115px;height:115px;top:30px;box-shadow:0 0 0 12px color-mix(in srgb,var(--wash) 4%,transparent)}.dex-page .art-open{padding:20px 10px 0}.dex-page .art-open img{height:135px}.dex-page .art-open img.pixel{height:90px;max-width:110px}.dex-page .card-body,.dex-page.miku-mode .card-body,.dex-page.miku-mode[data-scene=sakura] .card-body{padding:13px 11px 10px}.dex-page .card-title{flex-wrap:wrap;gap:5px;margin-bottom:9px}.dex-page .card-title button{font-size:16px;letter-spacing:-.5px;overflow-wrap:anywhere}.dex-page .card-title>span{font-size:6px}.dex-page .number{font-size:8px;top:12px;left:12px}.dex-page .favorite{width:25px;height:25px;top:8px;right:8px;font-size:16px}.dex-page .tag{font-size:7px;padding:3px 5px;letter-spacing:0}.dex-page .tags{gap:4px}.dex-page .card-bottom{margin-top:12px;padding-top:8px;gap:6px}.dex-page .card-bottom button{font-size:8px}.dex-page .dex-installation{height:240px;margin:5px 5% 45px;border-radius:22px}.dex-page .dex-installation:before{border-radius:16px}.dex-page .detail-heading{padding:25px 25px 20px 15px}.dex-page .detail-heading h2{font-size:33px}.dex-page .detail-tabs{padding:10px;gap:5px;justify-content:space-around}.dex-page .detail-tabs button{padding:9px 11px;font-size:10px}.dex-page .detail-panel{padding:20px}.dex-page .measurements{grid-template-columns:repeat(2,1fr);gap:8px}.dex-page .measurement{padding:13px}.dex-page .stat-row{grid-template-columns:86px 25px 1fr;gap:9px;font-size:10px}.dex-page .detail-art:before{width:180px;height:180px}.dex-page .compare-bar{padding:12px;gap:8px;width:calc(100% - 24px)}.dex-page .compare-bar .button{font-size:10px;padding:10px 12px}.dex-page #compare-label{font-size:10px}.dex-page .footer-main{gap:25px}.dex-page .footer-bottom{font-size:8px;line-height:1.8}
+}
+@media(max-width:360px){.dex-page .hero h1{font-size:35px}.dex-page .hero-art{min-height:495px}.dex-page .hero-hitbox,.dex-page.miku-mode .hero-hitbox{width:235px;height:260px}.dex-page .hero-art .feature-label{min-width:205px}.dex-page .hero-open{right:-4px;bottom:50px}.dex-page .hero-facts>div{padding-inline:17px}.dex-page .card-stage{height:145px}.dex-page .art-open img{height:115px}.dex-page .card-bottom{flex-direction:column;align-items:start;gap:3px}.dex-page .topbar .nav-button{font-size:8px}.dex-page .hero-motion{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.dex-page *, .dex-page *:before, .dex-page *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* github: ImReallyGoodAtCookingRice | discord: imreallygoodatcookingrice */
+
+/* Align the paired bars on the same stat scale, independent of the two species. */
+.dex-page .compare-value { display: grid; gap: 5px; font-variant-numeric: tabular-nums; }
+.dex-page .compare-value::after {
+  content: ""; display: block; width: var(--stat-length, 0); height: 4px;
+  background: var(--dex-coral); border-radius: 3px; transform-origin: left; animation: grow .4s ease-out;
+}
+.dex-page .compare-value:first-child::after { justify-self: end; transform-origin: right; }
+.dex-page .compare-value.winner::after { background: var(--lime); }
+.dex-page .type-match { outline: 1px solid var(--type); animation: type-match .22s ease-out; }
+@keyframes type-match { from { transform: scale(.9); } }
+.dex-lab-link {
+  display: inline-flex; align-items: center; padding: 6px 12px; min-height: 36px;
+  border-radius: 7px; color: var(--lime); border: 1px solid var(--lime); font-size: 12px;
+}
+.dex-page .detail-actions button:disabled { opacity: .66; }
+@media (max-width: 700px) {
+  .dex-page .card-title>span, .dex-page .number { font-size: 9px; }
+  .dex-page .tags .tag { font-size: 10px; }
+  .dex-page .card-bottom { flex-wrap: wrap; gap: 2px 8px; }
+  .dex-page .card-bottom button { min-height: 30px; font-size: 10px; }
+  .dex-page .favorite { height: 32px; width: 32px; }
+  .dex-page .topbar .nav-button, .dex-page .display-options label, .dex-page .results-row p { font-size: 11px; }
+  .dex-page .type-filter { font-size: 11px; }
+}

@@ -1,0 +1,87 @@
+/* Prasant Baral | Shared light, motion and interaction language */
+:root{--fx-ink:#f5f6ed;--fx-citron:#e4fc70;--fx-coral:#ff845e;--fx-muted:#a4b5b0;--fx-ground:#0d1113;--fx-edge:#ffffff18;--fx-panel:#161d20;--fx-glow:228,252,112;--fx-pink:255,132,94;--pointer-x:50%;--pointer-y:50%;--art-tilt-x:0deg;--art-tilt-y:0deg;--fx-ease:cubic-bezier(.2,.8,.2,1);--accent:var(--fx-citron);--lime:var(--fx-citron);--ink:var(--fx-ink);--text:var(--fx-ink);--bg:var(--fx-ground);--panel:var(--fx-panel);--line:#ffffff18;--muted:var(--fx-muted);--accent-soft:#e4fc7014}
+body.miku-colors,body.miku-mode{--fx-citron:#6bf5df;--fx-coral:#ff9ed6;--fx-ground:#090f20;--fx-panel:#111c2d;--fx-glow:107,245,223;--fx-pink:255,158,214;--accent:var(--fx-citron);--lime:var(--fx-citron);--accent-soft:#6bf5df16;--bg:var(--fx-ground);--panel:var(--fx-panel);--ink:#eff9fb;--text:#eff9fb;--line:#ffffff1b;--muted:#a8bbce}
+body{background-color:var(--fx-ground);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;isolation:isolate}
+body::before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 85% 3%,rgba(var(--fx-glow),.08),transparent 48%),radial-gradient(ellipse at 0% 60%,rgba(var(--fx-pink),.04),transparent 60%)}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.19;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23ffffff' opacity='.17' filter='url(%23n)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");}
+::selection{background:var(--fx-citron);color:#111814}
+:where(button,a,input,select,textarea):focus-visible{outline:2px solid var(--fx-citron);outline-offset:5px}
+:where(button,a){-webkit-tap-highlight-color:transparent}
+.hub-header,.topbar{border-bottom-color:var(--fx-edge);background:color-mix(in srgb,var(--fx-ground) 86%,transparent);box-shadow:0 1px 0 #ffffff05;transition:box-shadow .3s,background .3s;backdrop-filter:blur(22px) saturate(140%)}
+body.has-scrolled .hub-header,body.has-scrolled .topbar{box-shadow:0 8px 45px #0005;background:color-mix(in srgb,var(--fx-ground) 94%,transparent)}
+.hub-brand,.brand{position:relative;color:var(--fx-ink)}
+.hub-brand img,.brand-miku-logo{transition:filter .3s,scale .3s}
+.hub-brand:hover img,.brand:hover .brand-miku-logo{filter:drop-shadow(0 0 8px rgba(var(--fx-glow),.5));scale:1.07}
+.hub-header nav a,.topbar .nav-button{transition:color .2s,text-shadow .2s}
+.hub-header nav a:hover,.topbar .nav-button:hover{color:var(--fx-citron);text-shadow:0 0 20px rgba(var(--fx-glow),.3)}
+:where(.primary,.secondary,.button,.theme-button,.mode-tabs button,.type-button,.filter-button,.pill){position:relative;isolation:isolate;transition:background .25s,border-color .25s,box-shadow .25s,translate .25s}
+.primary,.button.primary{color:#131914;background:var(--fx-citron);box-shadow:0 5px 20px rgba(var(--fx-glow),.08);border-color:var(--fx-citron)}
+.primary:hover,.button.primary:hover{box-shadow:0 0 0 4px rgba(var(--fx-glow),.06),0 8px 38px rgba(var(--fx-glow),.22);translate:0 -2px}
+.secondary:hover,.button.secondary:hover{border-color:var(--fx-citron);background:rgba(var(--fx-glow),.08)}
+.theme-button{border:1px solid rgba(var(--fx-glow),.3);background:linear-gradient(120deg,rgba(var(--fx-glow),.08),rgba(var(--fx-pink),.05));color:var(--fx-citron);min-height:36px}
+.theme-button::before{content:'';position:absolute;inset:-3px;z-index:-1;border-radius:inherit;border:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+.theme-button:hover::before{border-color:rgba(var(--fx-glow),.2);box-shadow:0 0 25px rgba(var(--fx-glow),.12)}
+.experience-tools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.experience-motion{padding:6px 8px;min-height:32px;border:1px solid var(--fx-edge);border-radius:30px;background:#ffffff05;color:var(--fx-muted);font:500 10px 'DM Sans',system-ui,sans-serif;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.experience-motion .motion-symbol{width:11px;height:11px;display:inline-block;border:1px solid currentColor;border-radius:50%;position:relative}
+.experience-motion .motion-symbol::after{content:'';position:absolute;inset:3px;border-radius:50%;background:currentColor}
+.experience-motion[aria-pressed='true']{color:var(--fx-citron);border-color:rgba(var(--fx-glow),.25)}
+.experience-motion:hover{background:rgba(var(--fx-glow),.09)}
+.experience-progress{position:fixed;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--fx-citron),var(--fx-coral));transform-origin:left;scale:0 1;z-index:120;pointer-events:none;box-shadow:0 0 12px rgba(var(--fx-glow),.45)}
+.experience-atmosphere{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.7}
+.experience-ripple{position:fixed;pointer-events:none;border:1px solid rgba(var(--fx-glow),.7);border-radius:50%;width:24px;height:24px;z-index:500;box-shadow:0 0 15px rgba(var(--fx-glow),.2);translate:-50% -50%}
+.experience-spark{position:fixed;pointer-events:none;z-index:500;width:3px;height:3px;background:var(--fx-citron);border-radius:1px;box-shadow:0 0 6px rgba(var(--fx-glow),.6)}
+:where(.destination,.era-cards>a,.pokemon-card,.profile-card,.move-field,.team-slot,.installation-core){--pointer-x:50%;--pointer-y:50%}
+.fx-light-surface{position:relative}
+.fx-light-surface::before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(340px circle at var(--pointer-x) var(--pointer-y),rgba(var(--fx-glow),.1),transparent 72%);opacity:0;transition:opacity .35s;z-index:0}
+.fx-light-surface:hover::before{opacity:1}
+:where(.home-art .hero-creature,.home-art>img,.profile-card .portrait,.era-cards>a img){transform:perspective(800px) rotateX(var(--art-tilt-x)) rotateY(var(--art-tilt-y));transition:transform .55s var(--fx-ease),filter .35s;will-change:auto}
+:where(.profile-card,.era-cards>a):hover img{filter:drop-shadow(0 14px 24px rgba(var(--fx-glow),.2))}
+:where(dialog){border-color:rgba(var(--fx-glow),.28);box-shadow:0 40px 120px #0009,inset 0 1px 0 #ffffff12}
+:where(dialog)::backdrop{background:#03080bd9;backdrop-filter:blur(16px) saturate(.7)}
+:where(.close-dialog,.dialog-close){transition:rotate .3s,background .3s}
+:where(.close-dialog,.dialog-close):hover{rotate:90deg;background:rgba(var(--fx-glow),.12)}
+:where(input,select,textarea){transition:border-color .25s,box-shadow .25s}
+:where(input,select,textarea):focus{border-color:rgba(var(--fx-glow),.6);box-shadow:0 0 0 3px rgba(var(--fx-glow),.07)}
+:where(.hub-toast,.toast){border-radius:12px;border:1px solid #ffffff30;box-shadow:0 12px 45px #0008,0 0 20px rgba(var(--fx-glow),.12)}
+:where(.hub-footer){background:linear-gradient(180deg,transparent,#ffffff02);border-top-color:var(--fx-edge)}
+:where(.hub-footer,.footer-author) img{border:1px solid rgba(var(--fx-glow),.3);box-shadow:0 0 0 4px rgba(var(--fx-glow),.04)}
+:where(.hub-footer,.footer-links) a:hover{color:var(--fx-citron)}
+/* Each page opts into navigation transitions in its initial HTML head. */
+::view-transition-old(root){animation:fx-page-leave .16s ease-out both}
+::view-transition-new(root){animation:fx-page-arrive .35s var(--fx-ease) both}
+@keyframes fx-page-leave{to{opacity:0}}
+@keyframes fx-page-arrive{from{opacity:0;translate:0 10px;}to{opacity:1;translate:0 0;}}
+.experience-still .experience-atmosphere{display:none}
+.experience-still,.experience-still *, .experience-still *::before,.experience-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+
+@media(max-width:1000px){.experience-motion .motion-label{display:none}.experience-motion{width:32px;justify-content:center;padding:6px}.hub-header{gap:12px}}
+@media(max-width:700px){.hub-header{position:sticky;gap:6px}.experience-tools{margin-left:0;order:2}.hub-header nav{order:3}.hub-header .theme-button{margin-left:auto}.experience-motion{width:28px;height:28px;min-height:28px}.topbar .experience-tools{grid-column:2;grid-row:1;justify-self:end;margin-right:42px}.topbar .brand{max-width:calc(100% - 38px)}.experience-atmosphere{opacity:.35}}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none!important}.experience-atmosphere{display:none}}
+/* github: ImReallyGoodAtCookingRice | discord: imreallygoodatcookingrice */
+
+/* Keep focus visible against both dark panels and full-color art. */
+body :focus-visible {
+  outline: 2px solid var(--lime, var(--accent)) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #10151b;
+}
+html.experience-still::view-transition-old(root),
+html.experience-still::view-transition-new(root),
+html.experience-still::view-transition-group(*) { animation: none !important; }
+.experience-atmosphere {
+  background-image: radial-gradient(1px 1px at 16px 29px,rgba(var(--fx-glow),.35) 95%,transparent),
+    radial-gradient(1px 1px at 88px 50px,rgba(var(--fx-pink),.28) 95%,transparent);
+  background-size: 187px 213px, 237px 149px;
+  inset: -20px 0;
+  height: auto;
+  animation: sky-drift 15s ease-in-out infinite alternate;
+}
+@keyframes sky-drift { to { transform: translateY(12px); opacity: .35; } }
+@media(prefers-reduced-motion:reduce){
+  html,body,body *,body *::before,body *::after {
+    scroll-behavior:auto !important;
+    transition:none !important;
+    animation:none !important;
+  }
+}

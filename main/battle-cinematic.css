@@ -1,0 +1,1292 @@
+/* Prasant Baral | The battle workbench */
+.battle-page {
+  --bg: #0d1113;
+  --panel: #161d20;
+  --panel2: #202b2c;
+  --line: #344044;
+  --accent: #e4fc70;
+  --accent-soft: #e4fc7010;
+  --cyan: #ffad87;
+  --battle-edge: #e4fc7044;
+  --battle-signal: #ff845e;
+  background-image: radial-gradient(
+    ellipse at 92% 0%,
+    #e4fc700a,
+    transparent 38%
+  );
+}
+.battle-page.miku-colors {
+  --bg: #0b1422;
+  --panel: #142332;
+  --panel2: #1c3542;
+  --line: #324f61;
+  --accent: #6bf5df;
+  --accent-soft: #6bf5df12;
+  --cyan: #ff9ed6;
+  --battle-edge: #6bf5df50;
+  --battle-signal: #ff9ed6;
+}
+.battle-page .competitive-main {
+  max-width: 1600px;
+  padding-inline: 4.5%;
+}
+.battle-page .competitive-heading {
+  position: relative;
+  min-height: 262px;
+  padding: 45px 0 40px;
+  align-items: center;
+  isolation: isolate;
+}
+.battle-page .competitive-heading h1 {
+  font-size: clamp(42px, 5.5vw, 78px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  margin: 17px 0 18px;
+}
+.battle-page .competitive-heading h1 em {
+  background: linear-gradient(
+    110deg,
+    var(--accent),
+    #fff9d8 55%,
+    var(--battle-signal)
+  );
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  text-shadow: none;
+}
+.battle-page .competitive-heading p {
+  max-width: 510px;
+  font-size: 13px;
+  line-height: 1.75;
+}
+.battle-page .competitive-heading .eyebrow {
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: 2.6px;
+}
+.battle-heading-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 230px;
+  gap: 4px;
+}
+.battle-heading-art {
+  height: 156px;
+  width: 220px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.battle-heading-art img {
+  position: relative;
+  height: 166px;
+  width: 210px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 22px #0008);
+  transform: rotate(-7deg);
+  transition:
+    transform 0.65s cubic-bezier(0.18, 0.8, 0.23, 1),
+    filter 0.65s;
+}
+.battle-heading-art:hover img {
+  transform: rotate(-1deg) translateY(-6px) scale(1.07);
+  filter: drop-shadow(0 12px 26px var(--battle-edge));
+}
+.battle-heading-art i {
+  position: absolute;
+  width: 132px;
+  height: 132px;
+  border: 1px solid var(--battle-edge);
+  border-radius: 50%;
+}
+.battle-heading-art i:nth-child(2) {
+  width: 200px;
+  height: 55px;
+  transform: rotate(-24deg);
+  border-color: var(--line);
+}
+.battle-heading-art i:nth-child(3) {
+  width: 146px;
+  height: 146px;
+  border-style: dashed;
+  opacity: 0.35;
+}
+.battle-heading-side .text-link {
+  font-size: 10px;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+.battle-heading-side .text-link:hover {
+  color: var(--accent);
+}
+.battle-page .context-panel {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px 28px;
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--panel2) 60%, var(--bg)),
+    var(--panel) 55%,
+    color-mix(in srgb, var(--panel) 94%, var(--accent))
+  );
+  box-shadow:
+    0 16px 50px #0002,
+    inset 0 1px #ffffff08;
+}
+.battle-page .context-panel:before {
+  content: "";
+  position: absolute;
+  inset: -1px 45% auto 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.7;
+}
+.battle-page .mode-tabs {
+  width: fit-content;
+  gap: 3px;
+  padding: 4px;
+  background: #0003;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+.battle-page .mode-tabs button {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    box-shadow 0.25s;
+}
+.battle-page .mode-tabs button[aria-pressed="true"] {
+  color: #15201e;
+  background: var(--accent);
+  box-shadow: 0 3px 16px var(--accent-soft);
+}
+.battle-page .context-controls {
+  gap: 22px;
+  align-items: end;
+}
+.battle-page .context-controls label {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+.battle-page .context-controls select {
+  appearance: none;
+  padding: 14px 40px 14px 14px;
+  background-color: #0003;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--accent) 50%),
+    linear-gradient(135deg, var(--accent) 50%, transparent 50%);
+  background-position:
+    calc(100% - 19px) 22px,
+    calc(100% - 14px) 22px;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  min-height: 48px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.battle-page select option {
+  background: var(--panel);
+  color: var(--ink);
+}
+.battle-page .context-controls select:hover {
+  border-color: var(--battle-edge);
+  box-shadow: 0 0 18px var(--accent-soft);
+}
+.battle-page .rules-chip {
+  margin-bottom: 9px;
+  border: 0;
+  padding: 5px 0;
+  font-size: 10px;
+  color: var(--muted);
+}
+.battle-page .rules-chip:before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-right: 8px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+.battle-page .era-note {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.battle-page .game-note {
+  border-radius: 0 8px 8px 0;
+  font-size: 11px;
+}
+.battle-page .app-status {
+  padding: 4px 0 4px 14px;
+  border-left: 2px solid var(--battle-signal);
+  font-size: 10px;
+  margin: 22px 0;
+}
+.battle-page .workbench {
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 25px;
+}
+.battle-page .roster {
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--panel), var(--bg));
+  box-shadow: 0 10px 30px #0002;
+}
+.battle-page .roster-top {
+  padding: 22px 18px 18px;
+}
+.battle-page .roster h2 {
+  font-size: 14px;
+  font-weight: 500;
+}
+.battle-page .roster h2 span {
+  padding: 3px 7px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 4px;
+}
+.battle-page .search-wrap {
+  border-radius: 9px;
+  background: #0003;
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.battle-page .search-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.battle-page .roster-check {
+  font-size: 10px;
+  line-height: 1.6;
+}
+.battle-page .pokemon-list {
+  padding: 9px;
+  max-height: 740px;
+}
+.battle-page .pokemon-option {
+  position: relative;
+  border-radius: 9px;
+  padding: 10px 10px;
+  margin-block: 2px;
+  gap: 11px;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.battle-page .pokemon-option img {
+  width: 46px;
+  height: 46px;
+  transition:
+    transform 0.3s,
+    filter 0.3s;
+}
+.battle-page .pokemon-option:hover img {
+  transform: translateY(-3px) scale(1.1);
+  filter: drop-shadow(0 3px 7px #ffffff20);
+}
+.battle-page .pokemon-option strong {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: -0.2px;
+}
+.battle-page .pokemon-option small {
+  font-size: 9px;
+}
+.battle-page .pokemon-option[aria-pressed="true"] {
+  background: linear-gradient(100deg, var(--accent-soft), #ffffff03);
+  border-color: var(--battle-edge);
+  box-shadow: inset 3px 0 var(--accent);
+}
+.battle-page .pokemon-option[aria-pressed="true"] strong {
+  color: var(--accent);
+}
+.battle-page .pokemon-option .set-dot {
+  width: 4px;
+  height: 4px;
+  opacity: 0.8;
+}
+.battle-page .load-more {
+  background: #ffffff03;
+  color: var(--muted);
+  font-size: 10px;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.battle-page .load-more:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.battle-page .profile-card {
+  isolation: isolate;
+  border-radius: 22px;
+  padding: 28px 30px 23px;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  background:
+    radial-gradient(
+      ellipse at 83% 12%,
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 49%
+    ),
+    linear-gradient(125deg, var(--panel2), var(--panel) 58%);
+  border-color: var(--battle-edge);
+  box-shadow:
+    inset 0 1px #ffffff10,
+    0 18px 50px #0003;
+}
+.battle-page .profile-card:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 250px;
+  height: 250px;
+  top: -23px;
+  right: -3px;
+  border: 1px solid var(--battle-edge);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 57%,
+    var(--accent-soft) 58%,
+    transparent 59%
+  );
+  opacity: 0.6;
+  transform: rotate(-12deg);
+}
+.battle-page .profile-card:after {
+  content: "";
+  position: absolute;
+  width: 310px;
+  height: 85px;
+  top: 75px;
+  right: -15px;
+  z-index: -1;
+  border: 1px solid var(--battle-edge);
+  transform: rotate(-30deg);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+.battle-page .profile-card h2 {
+  color: var(--ink);
+  font-size: clamp(30px, 3.8vw, 52px);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -1.8px;
+  margin: 12px 0 16px;
+  overflow-wrap: anywhere;
+}
+.battle-page .profile-card .eyebrow {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+.battle-page .profile-card .portrait {
+  height: 198px;
+  width: 210px;
+  justify-self: center;
+  align-self: center;
+  filter: drop-shadow(0 22px 20px #0008);
+  transition:
+    transform 0.6s cubic-bezier(0.17, 0.8, 0.24, 1),
+    filter 0.6s;
+}
+.battle-page .profile-card:hover .portrait {
+  transform: translateY(-6px) rotate(2deg) scale(1.045);
+  filter: drop-shadow(0 18px 24px var(--battle-edge));
+}
+.battle-page .profile-meta {
+  font-size: 11px;
+  margin-top: 17px;
+}
+.battle-page .profile-source {
+  font-size: 10px;
+}
+.battle-page .tag {
+  padding: 5px 10px;
+  border: 1px solid var(--battle-edge);
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 9px;
+}
+.battle-page .tag[data-type] {
+  color: var(--type-color, var(--accent));
+  border-color: color-mix(
+    in srgb,
+    var(--type-color, var(--accent)) 35%,
+    transparent
+  );
+  background: color-mix(
+    in srgb,
+    var(--type-color, var(--accent)) 10%,
+    transparent
+  );
+}
+.battle-page .base-stats {
+  padding-top: 19px;
+  margin-top: 5px;
+  gap: 18px;
+  border-top-color: #ffffff12;
+}
+.battle-page .base-stat {
+  font-size: 9px;
+  letter-spacing: 0.6px;
+}
+.battle-page .base-stat strong {
+  font-size: 23px;
+  color: var(--ink);
+  font-weight: 500;
+  margin: 3px 0 10px;
+}
+.battle-page .stat-track {
+  height: 4px;
+  background: #ffffff0c;
+  border-radius: 3px;
+}
+.battle-page .stat-track i {
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--battle-signal), var(--accent));
+  box-shadow: 0 0 12px var(--accent-soft);
+  transform-origin: left;
+  animation: battle-stat-enter 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.battle-page .base-stat:nth-child(2) i {
+  animation-delay: 0.04s;
+}
+.battle-page .base-stat:nth-child(3) i {
+  animation-delay: 0.08s;
+}
+.battle-page .base-stat:nth-child(4) i {
+  animation-delay: 0.12s;
+}
+.battle-page .base-stat:nth-child(5) i {
+  animation-delay: 0.16s;
+}
+.battle-page .base-stat:nth-child(6) i {
+  animation-delay: 0.2s;
+}
+.battle-page .build-toolbar {
+  margin: 28px 0 15px;
+}
+.battle-page .build-toolbar h3 {
+  font-size: 16px;
+  font-weight: 500;
+}
+.battle-page .build-toolbar small {
+  font-size: 10px;
+}
+.battle-page .build-tabs {
+  gap: 7px;
+  padding-bottom: 7px;
+  margin-bottom: 12px;
+}
+.battle-page .build-tabs button {
+  padding: 10px 13px;
+  border-radius: 8px;
+  font-size: 10px;
+  background: #ffffff03;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.battle-page .build-tabs button[aria-pressed="true"] {
+  border-color: var(--battle-edge);
+  background: var(--accent-soft);
+  box-shadow: inset 0 -2px var(--accent);
+}
+.battle-page .build-tabs button:hover {
+  border-color: var(--accent);
+}
+.battle-page .build-card {
+  border-radius: 20px;
+  padding: 26px;
+  background: linear-gradient(130deg, #ffffff03, transparent 65%), var(--panel);
+  box-shadow: 0 15px 35px #0002;
+}
+.battle-page .build-heading {
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+.battle-page .build-heading h3 {
+  font-size: 24px;
+  letter-spacing: -0.8px;
+  font-weight: 500;
+}
+.battle-page .validation-badge {
+  font-size: 9px;
+  padding: 6px 10px;
+  white-space: nowrap;
+}
+.battle-page .validation-badge.valid {
+  border-color: var(--battle-edge);
+}
+.battle-page .validation-badge.invalid {
+  border-color: #ff9c9c55;
+}
+.battle-page .build-fields {
+  gap: 16px;
+  margin-bottom: 19px;
+}
+.battle-page .build-fields label,
+.battle-page .spread-box label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+}
+.battle-page .build-fields input,
+.battle-page .build-fields select,
+.battle-page .spread-box input {
+  min-height: 42px;
+  padding: 11px 10px;
+  border-color: var(--line);
+  background: #0003;
+  border-radius: 7px;
+  font-size: 12px;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.battle-page .build-fields input:hover,
+.battle-page .build-fields select:hover,
+.battle-page .spread-box input:hover {
+  border-color: var(--battle-edge);
+  background: #0004;
+}
+.battle-page .build-explanation {
+  background: #0002;
+  border-left: 2px solid var(--battle-signal);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 14px;
+  margin: 0 0 20px;
+  line-height: 1.8;
+}
+.battle-page .build-explanation:empty {
+  display: none;
+}
+.battle-page .build-explanation b {
+  color: var(--cyan);
+  font-weight: 600;
+}
+.battle-page .move-grid {
+  gap: 12px;
+}
+.battle-page .move-field {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--line);
+  border-top-color: var(--battle-edge);
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-soft), #0002 65%);
+  padding: 17px;
+  font-size: 9px;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.battle-page .move-field:after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 5px;
+  height: 5px;
+  border-top: 1px solid var(--accent);
+  border-right: 1px solid var(--accent);
+  opacity: 0.6;
+}
+.battle-page .move-field:hover,
+.battle-page .move-field:focus-within {
+  border-color: var(--battle-edge);
+  box-shadow: 0 0 22px var(--accent-soft);
+}
+.battle-page .move-field input,
+.battle-page .move-field select {
+  border-color: #ffffff14;
+  background: #0003;
+  font-size: 13px;
+  font-weight: 500;
+  margin: 8px 0 10px;
+  min-height: 41px;
+  padding: 10px;
+}
+.battle-page .move-info {
+  font-size: 10px;
+  line-height: 1.8;
+}
+.battle-page .move-info b {
+  color: var(--accent);
+}
+.battle-page .move-description {
+  font-size: 10px;
+  line-height: 1.7;
+}
+.battle-page .spread-box {
+  border-top-color: #ffffff10;
+  padding-top: 22px;
+  margin-top: 22px;
+}
+.battle-page .spread-header h4 {
+  font-weight: 500;
+  font-size: 12px;
+}
+.battle-page .spread-grid {
+  gap: 10px;
+}
+.battle-page .spread-grid input {
+  text-align: center;
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  min-height: 45px;
+}
+.battle-page .spread-grid input:disabled {
+  color: var(--muted);
+  opacity: 0.55;
+}
+.battle-page .mechanics-note {
+  background: #ffffff03;
+  border-left-color: var(--battle-edge);
+  border-radius: 0 7px 7px 0;
+  font-size: 10px;
+  line-height: 1.8;
+}
+.battle-page .build-actions {
+  margin-top: 25px;
+}
+.battle-page .build-actions .primary,
+.battle-page .build-actions .secondary {
+  min-height: 44px;
+  font-size: 11px;
+  border-radius: 8px;
+}
+.battle-page .build-actions .primary {
+  box-shadow: 0 4px 20px var(--accent-soft);
+}
+.battle-page .validation-result {
+  font-size: 11px;
+  line-height: 1.8;
+}
+.battle-page .type-panel {
+  border-radius: 14px;
+  background: #ffffff02;
+  padding: 22px;
+}
+.battle-page .type-panel h3 {
+  font-size: 13px;
+  font-weight: 500;
+}
+.battle-page .matchups span {
+  font-size: 10px;
+  padding: 7px 9px;
+  background: #0002;
+}
+.battle-page .matchups span b {
+  margin-left: 5px;
+  font-weight: 500;
+}
+.battle-page .matchups .weak {
+  border-color: #ff845e33;
+  background: #ff845e08;
+  color: #ffb196;
+}
+.battle-page .matchups .resist {
+  border-color: #6bf5df25;
+  background: #6bf5df05;
+  color: #a4dfce;
+}
+.battle-page .type-panel p {
+  line-height: 1.8;
+}
+.battle-page .team-panel {
+  position: relative;
+  border-radius: 22px;
+  padding: 30px;
+  margin-top: 38px;
+  background: linear-gradient(
+    110deg,
+    var(--panel),
+    color-mix(in srgb, var(--panel) 94%, var(--battle-signal))
+  );
+  border-color: var(--battle-edge);
+  box-shadow: inset 0 1px #ffffff0a;
+}
+.battle-page .team-panel:before {
+  content: "";
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.6;
+}
+.battle-page .team-panel h2 {
+  font-weight: 500;
+  font-size: 30px;
+}
+.battle-page .team-panel .eyebrow {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+.battle-page .team-slots {
+  position: relative;
+  isolation: isolate;
+  gap: 14px;
+  padding-top: 8px;
+  margin-top: 25px;
+}
+.battle-page .team-slots:before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 85px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--battle-edge),
+    transparent
+  );
+  z-index: -1;
+}
+.battle-page .team-slot {
+  border-radius: 13px;
+  padding: 20px 8px 17px;
+  min-height: 174px;
+  background: linear-gradient(165deg, #ffffff07, #0002), var(--bg);
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s,
+    transform 0.3s;
+}
+.battle-page .team-slot:not(.empty):hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 24px var(--accent-soft);
+  transform: translateY(-4px);
+}
+.battle-page .team-slot.empty {
+  border-color: #ffffff16;
+  background: color-mix(in srgb, var(--bg) 68%, transparent);
+  color: #ffffff14;
+  font-size: 38px;
+}
+.battle-page .team-slot img {
+  width: 83px;
+  height: 83px;
+  margin-bottom: 5px;
+  filter: drop-shadow(0 10px 8px #0005);
+}
+.battle-page .team-slot strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+.battle-page .team-slot small {
+  margin-top: 4px;
+  font-size: 9px;
+}
+.battle-page .team-slot button {
+  width: 25px;
+  height: 25px;
+  top: 7px;
+  right: 7px;
+  background: var(--panel2);
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.battle-page .team-slot button:hover {
+  color: var(--red);
+  background: #ff9c9c15;
+}
+.battle-page .guide {
+  margin-top: 65px;
+}
+.battle-page .guide .section-head h2 {
+  font-weight: 500;
+  font-size: 31px;
+}
+.battle-page .guide details {
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff03, transparent), var(--panel);
+  padding: 20px;
+  transition:
+    border-color 0.25s,
+    background 0.25s;
+}
+.battle-page .guide details[open] {
+  border-color: var(--battle-edge);
+  background:
+    linear-gradient(135deg, var(--accent-soft), transparent), var(--panel);
+}
+.battle-page .guide summary {
+  font-size: 12px;
+  font-weight: 500;
+}
+.battle-page .guide summary::marker {
+  color: var(--accent);
+  font-size: 10px;
+}
+.battle-page .guide details p {
+  font-size: 11px;
+  line-height: 1.9;
+}
+.battle-page .source-details {
+  font-size: 10px;
+  line-height: 2;
+}
+.battle-page dialog {
+  border-color: var(--battle-edge);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at top right, var(--accent-soft), transparent 60%),
+    var(--panel);
+  box-shadow:
+    0 35px 100px #0008,
+    0 0 50px var(--accent-soft);
+}
+.battle-page dialog[open] {
+  animation: battle-dialog-enter 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.battle-page dialog::backdrop {
+  background: #05090dd9;
+  backdrop-filter: blur(12px);
+}
+.battle-page dialog h2 {
+  font-size: 27px;
+  font-weight: 500;
+}
+.battle-page dialog textarea {
+  background: #0004;
+  border-radius: 10px;
+  border-color: var(--line);
+  line-height: 1.85;
+}
+.battle-page .close-dialog {
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    transform 0.2s;
+}
+.battle-page .close-dialog:hover {
+  color: var(--accent);
+  transform: rotate(90deg);
+}
+.battle-page .empty-state,
+.battle-page .profile-loading {
+  background: linear-gradient(135deg, var(--accent-soft), transparent);
+  border-radius: 20px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.battle-page .empty-state h3 {
+  font-size: 22px;
+  font-weight: 500;
+}
+.battle-page .empty-state p {
+  max-width: 500px;
+  margin: 0 auto;
+}
+.battle-page .alternative-formats button {
+  background: #0003;
+  border-radius: 6px;
+  font-size: 10px;
+}
+@keyframes battle-stat-enter {
+  from {
+    transform: scaleX(0.05);
+    opacity: 0.2;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+@keyframes battle-dialog-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (min-width: 1500px) {
+  .battle-page .workbench {
+    grid-template-columns: 290px minmax(0, 1fr);
+    gap: 30px;
+  }
+}
+@media (max-width: 1050px) {
+  .battle-page .competitive-main {
+    padding-inline: 3%;
+  }
+  .battle-page .workbench {
+    grid-template-columns: 225px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .battle-page .profile-card {
+    grid-template-columns: minmax(0, 1fr) 150px;
+    padding: 23px;
+  }
+  .battle-page .profile-card .portrait {
+    width: 150px;
+    height: 170px;
+  }
+  .battle-page .profile-card:before {
+    width: 200px;
+    height: 200px;
+    top: -2px;
+    right: -18px;
+  }
+  .battle-page .profile-card:after {
+    width: 220px;
+    top: 75px;
+  }
+  .battle-page .build-card {
+    padding: 22px;
+  }
+  .battle-page .base-stats {
+    gap: 10px;
+  }
+  .battle-page .context-controls {
+    gap: 16px;
+  }
+  .battle-page .context-controls label {
+    min-width: 160px;
+  }
+  .battle-page .rules-chip {
+    display: none;
+  }
+  .battle-page .team-slots {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .battle-page .competitive-main {
+    padding-inline: 5%;
+  }
+  .battle-page .competitive-heading {
+    padding: 34px 0 29px;
+    min-height: 0;
+  }
+  .battle-page .competitive-heading h1 {
+    font-size: clamp(36px, 7.1vw, 54px);
+    margin: 14px 0;
+  }
+  .battle-page .competitive-heading p {
+    font-size: 12px;
+    max-width: 440px;
+  }
+  .battle-heading-side {
+    min-width: 0;
+  }
+  .battle-heading-art {
+    display: none;
+  }
+  .battle-page .competitive-heading .text-link {
+    display: inline-block;
+    margin-top: 15px;
+  }
+  .battle-page .context-panel {
+    padding: 20px;
+    border-radius: 17px;
+  }
+  .battle-page .context-controls {
+    gap: 13px;
+  }
+  .battle-page .context-controls label {
+    min-width: 0;
+  }
+  .battle-page .workbench {
+    grid-template-columns: 1fr;
+  }
+  .battle-page .roster {
+    border-radius: 16px;
+  }
+  .battle-page .roster-top {
+    padding: 18px;
+  }
+  .battle-page .pokemon-list {
+    max-height: 242px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .battle-page .pokemon-option {
+    padding: 8px 7px;
+    min-width: 0;
+    gap: 8px;
+  }
+  .battle-page .pokemon-option img {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+  }
+  .battle-page .pokemon-option strong {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+  .battle-page .pokemon-option small {
+    font-size: 8px;
+  }
+  .battle-page .profile-card {
+    padding: 22px;
+    grid-template-columns: minmax(0, 1fr) 155px;
+  }
+  .battle-page .profile-card h2 {
+    font-size: clamp(28px, 5.5vw, 40px);
+    letter-spacing: -1px;
+  }
+  .battle-page .profile-card .portrait {
+    width: 155px;
+    height: 175px;
+  }
+  .battle-page .profile-card .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .battle-page .profile-meta {
+    font-size: 10px;
+  }
+  .battle-page .base-stat strong {
+    font-size: 21px;
+  }
+  .battle-page .base-stats {
+    gap: 12px;
+  }
+  .battle-page .build-card {
+    padding: 20px;
+  }
+  .battle-page .move-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .battle-page .move-field {
+    padding: 13px;
+  }
+  .battle-page .spread-grid {
+    gap: 8px;
+  }
+  .battle-page .spread-grid input {
+    font-size: 15px;
+    padding: 7px 3px;
+  }
+  .battle-page .team-panel {
+    padding: 23px;
+  }
+  .battle-page .team-panel h2 {
+    font-size: 27px;
+  }
+  .battle-page .team-slot {
+    min-height: 155px;
+  }
+  .battle-page .team-slot img {
+    width: 72px;
+    height: 72px;
+  }
+  .battle-page .guide .section-head h2 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 480px) {
+  .battle-page .competitive-heading {
+    display: block;
+  }
+  .battle-heading-side {
+    align-items: flex-start;
+  }
+  .battle-page .competitive-heading h1 {
+    font-size: clamp(34px, 9.4vw, 45px);
+  }
+  .battle-page .competitive-heading p {
+    font-size: 11px;
+  }
+  .battle-page .context-panel {
+    padding: 17px;
+  }
+  .battle-page .mode-tabs {
+    width: 100%;
+    margin-bottom: 18px;
+  }
+  .battle-page .mode-tabs button {
+    font-size: 10px;
+    padding: 10px 8px;
+    flex: 1;
+  }
+  .battle-page .context-controls select {
+    font-size: 12px;
+  }
+  .battle-page .era-note {
+    font-size: 10px;
+  }
+  .battle-page .app-status {
+    font-size: 9px;
+  }
+  .battle-page .profile-card {
+    padding: 19px;
+    grid-template-columns: minmax(0, 1fr) 110px;
+  }
+  .battle-page .profile-card .portrait {
+    width: 115px;
+    height: 145px;
+  }
+  .battle-page .profile-card h2 {
+    font-size: 30px;
+    margin-top: 10px;
+  }
+  .battle-page .profile-card:before {
+    width: 165px;
+    height: 165px;
+    top: 12px;
+    right: -22px;
+  }
+  .battle-page .profile-card:after {
+    width: 175px;
+    top: 75px;
+    right: -25px;
+  }
+  .battle-page .profile-card .tag {
+    font-size: 8px;
+    padding: 4px 7px;
+  }
+  .battle-page .base-stats {
+    gap: 8px;
+  }
+  .battle-page .base-stat {
+    font-size: 8px;
+  }
+  .battle-page .base-stat strong {
+    font-size: 19px;
+  }
+  .battle-page .build-toolbar {
+    align-items: flex-start;
+  }
+  .battle-page .build-toolbar small {
+    font-size: 9px;
+    max-width: 110px;
+    text-align: right;
+  }
+  .battle-page .build-heading h3 {
+    font-size: 21px;
+  }
+  .battle-page .build-card {
+    padding: 17px;
+  }
+  .battle-page .build-fields {
+    gap: 12px;
+  }
+  .battle-page .build-fields input,
+  .battle-page .build-fields select {
+    font-size: 11px;
+  }
+  .battle-page .move-grid {
+    grid-template-columns: 1fr;
+  }
+  .battle-page .move-field {
+    padding: 15px;
+  }
+  .battle-page .spread-grid {
+    gap: 5px;
+  }
+  .battle-page .spread-grid label {
+    font-size: 8px;
+    letter-spacing: 0.2px;
+  }
+  .battle-page .spread-grid input {
+    font-size: 14px;
+  }
+  .battle-page .type-panel {
+    padding: 18px;
+  }
+  .battle-page .team-panel {
+    padding: 18px;
+  }
+  .battle-page .team-slots {
+    gap: 8px;
+  }
+  .battle-page .team-slot {
+    min-height: 135px;
+    padding: 18px 5px 12px;
+  }
+  .battle-page .team-slot img {
+    width: 58px;
+    height: 58px;
+  }
+  .battle-page .team-slot strong {
+    font-size: 10px;
+  }
+  .battle-page .team-slot small {
+    font-size: 8px;
+    overflow-wrap: anywhere;
+  }
+  .battle-page .team-slot.empty {
+    font-size: 29px;
+  }
+  .battle-page .team-slot button {
+    width: 21px;
+    height: 21px;
+    top: 5px;
+    right: 5px;
+  }
+  .battle-page dialog {
+    padding: 23px;
+  }
+  .battle-page dialog h2 {
+    font-size: 23px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .battle-page *,
+  .battle-page *:before,
+  .battle-page *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* github: ImReallyGoodAtCookingRice | discord: imreallygoodatcookingrice */
+/* Move colors follow the selected move, including when it changes. */
+.battle-page .move-field[data-type] {
+  border-top-color: color-mix(
+    in srgb,
+    var(--type-color, var(--accent)) 65%,
+    transparent
+  );
+  background: linear-gradient(
+    130deg,
+    color-mix(in srgb, var(--type-color, var(--accent)) 9%, transparent),
+    #0002 72%
+  );
+}
+.battle-page .move-field[data-type]:after {
+  border-color: var(--type-color, var(--accent));
+}
+.battle-page .move-field[data-type] .move-info b {
+  color: var(--type-color, var(--accent));
+}
+.battle-page .move-field[data-type]:hover {
+  border-color: color-mix(
+    in srgb,
+    var(--type-color, var(--accent)) 55%,
+    transparent
+  );
+  box-shadow: 0 0 24px
+    color-mix(in srgb, var(--type-color, var(--accent)) 9%, transparent);
+}
